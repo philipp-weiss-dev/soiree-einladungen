@@ -409,7 +409,7 @@ const S={mode:'local',kind:'local',db:null,uid:null,subs:new Set(),
     const fb=window.firebase;if(!fb.apps.length)fb.initializeApp(FB_CONFIG);const auth=fb.auth();
     await auth.setPersistence(fb.auth.Auth.Persistence.LOCAL).catch(()=>{});
     if(!auth.currentUser){const u=await new Promise(r=>{const un=auth.onAuthStateChanged(x=>{un();r(x)})});if(!u)await auth.signInAnonymously()}
-    this.uid=auth.currentUser.uid;this.auth=auth;this.db=fb.firestore();try{this.db.settings({experimentalForceLongPolling:true,merge:true})}catch(e){console.warn(e)}this.mode='db';this.kind='fb'}
+    this.uid=auth.currentUser.uid;this.auth=auth;this.db=fb.firestore();try{this.db.settings({experimentalForceLongPolling:true,experimentalAutoDetectLongPolling:false,merge:true})}catch(e){console.warn(e)}this.mode='db';this.kind='fb'}
    catch(e){console.warn('Firebase nicht erreichbar',e);this.db=null;this.mode='local';this.kind='local';this.uid=null}
   }
   if(!this.uid){this.uid=ls.get('evx:uid');if(!this.uid){this.uid=gen(14);ls.set('evx:uid',this.uid)}}

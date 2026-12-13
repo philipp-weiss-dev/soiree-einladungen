@@ -1,0 +1,1025 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Soirée Einladungen</title>
+<meta name="claude:search" content="Eine elegante Einladungs-App für Feste wie Silvester: Gastgeber legen ein Event an und teilen einen Link mit Code. Gäste öffnen einen animierten Umschlag mit Wachssiegel, melden sich Schritt für Schritt an und tragen sich in eine gemeinsame Mitbringliste ein. Ein Dashboard steuert Texte, Fragen und Einstellungen und zeigt alle Rückmeldungen. Dunkles Nachtdesign mit Champagnergold, Feuerwerk und Konfetti.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0f0d15;--sf:#181520;--sf2:#211d2b;--ln:#2f2a3b;--ink:#f4eee3;--mu:#a69fb2;--acc:#dcc28e;--on:#1b1622;--yes:var(--acc);--may:#9db3da;--no:#d49a9a;--paper:#f8f2e4;--r:16px}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(1000px 600px at 85% -10%,color-mix(in srgb,var(--acc) 14%,transparent),transparent 60%),radial-gradient(900px 600px at -10% 110%,rgba(140,100,190,.14),transparent 60%)}
+body::after{content:'';position:fixed;inset:0;z-index:90;pointer-events:none;background-image:var(--tex-grain,none);background-size:180px;opacity:.07}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;line-height:1.05;margin:0}
+h1{font-size:clamp(36px,7vw,54px)}h2{font-size:clamp(28px,5vw,38px)}h3{font-size:23px}
+p{margin:0}
+a{color:var(--acc)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+@keyframes tw{to{opacity:.3}}@keyframes rise{from{opacity:0;transform:translateY(30px) scale(.97)}}@keyframes fade{from{opacity:0}}@keyframes pulse{50%{opacity:.45}}@keyframes inr{from{opacity:0;transform:translateX(36px)}}@keyframes inl{from{opacity:0;transform:translateX(-36px)}}@keyframes fl{50%{transform:translateY(-8px)}}@keyframes ring{from{transform:scale(.9);opacity:1}to{transform:scale(1.45);opacity:0}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+
+<style>
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+main.wrap{padding-bottom:72px}
+.top{display:flex;align-items:center;gap:12px;padding:12px max(16px,env(safe-area-inset-left));position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 84%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--ln)}
+.brand{font:italic 600 24px 'Cormorant Garamond',Georgia,serif;color:var(--acc);text-decoration:none;flex:none}
+.tb-t{flex:1;display:grid;text-align:center;line-height:1.2}
+.tb-t b{font:600 19px 'Cormorant Garamond',Georgia,serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tabs{display:flex;gap:4px;overflow-x:auto;padding:4px;margin:18px 0;background:var(--sf);border:1px solid var(--ln);border-radius:999px;scrollbar-width:none;width:max-content;max-width:100%}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;border:0;background:none;color:var(--mu);padding:10px 16px;border-radius:999px;font:600 14px Manrope,sans-serif;min-height:42px;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--acc);color:var(--on)}
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:var(--r);padding:clamp(18px,3vw,28px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;border:1px solid var(--ln);background:var(--sf2);color:var(--ink);font:600 15px Manrope,sans-serif;cursor:pointer;text-decoration:none;transition:transform .15s,background .2s;white-space:nowrap}
+.btn:active{transform:scale(.97)}.btn:disabled{opacity:.45;cursor:default}
+.btn.gold{background:var(--acc);border-color:var(--acc);color:var(--on)}
+.btn.ghost{background:none}
+.btn.ghost-d{background:none;border-color:#cdbb93;color:#2a2230}
+.btn.sm{min-height:40px;padding:0 14px;font-size:14px}
+.btn.danger{background:none;color:var(--no);border-color:color-mix(in srgb,var(--no) 45%,transparent)}
+.icon{width:40px;height:40px;border-radius:50%;border:1px solid var(--ln);background:none;color:var(--ink);cursor:pointer;display:inline-grid;place-items:center;font-size:15px;flex:none;padding:0}
+.icon:disabled{opacity:.3;cursor:default}
+.linkbtn{background:none;border:0;color:var(--acc);font:inherit;font-weight:600;cursor:pointer;padding:6px 0;text-decoration:underline;text-underline-offset:3px}
+input,select,textarea{width:100%;font:16px Manrope,sans-serif;color:var(--ink);background:#13101a;border:1px solid var(--ln);border-radius:12px;padding:11px 14px;min-height:46px}
+textarea{min-height:110px;resize:vertical;line-height:1.5}
+input[type=date],input[type=time]{color-scheme:dark}
+label.f{display:grid;gap:6px;font-size:14px;color:var(--mu);font-weight:600}
+.tog{display:inline-flex;align-items:center;gap:12px;cursor:pointer;font-size:15px}
+.tog input{appearance:none;-webkit-appearance:none;width:46px;height:28px;min-height:0;padding:0;border-radius:99px;background:var(--ln);position:relative;border:0;transition:.2s;flex:none;cursor:pointer}
+.tog input::after{content:'';position:absolute;left:4px;top:4px;width:20px;height:20px;border-radius:50%;background:var(--ink);transition:.2s}
+.tog input:checked{background:var(--acc)}.tog input:checked::after{transform:translateX(18px);background:var(--on)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1px solid var(--ln);background:none;color:var(--ink);padding:8px 14px;border-radius:999px;font:600 14px Manrope,sans-serif;min-height:42px;cursor:pointer;display:inline-flex;align-items:center}
+.chip[aria-pressed=true]{background:color-mix(in srgb,var(--acc) 16%,transparent);border-color:var(--acc);color:var(--acc)}
+.badge{display:inline-flex;align-items:center;padding:3px 11px;border-radius:99px;font-size:13px;font-weight:700;white-space:nowrap}
+.b-yes{background:color-mix(in srgb,var(--yes) 18%,transparent);color:var(--yes)}
+.b-maybe{background:color-mix(in srgb,var(--may) 18%,transparent);color:var(--may)}
+.b-no{background:color-mix(in srgb,var(--no) 18%,transparent);color:var(--no)}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.between{justify-content:space-between}.end{justify-content:flex-end}.center{justify-content:center}
+.mt{margin-top:16px}.mt2{margin-top:30px;margin-bottom:12px}
+.mu{color:var(--mu)}.small{font-size:14px}
+.lead{font-size:18px;color:var(--mu);max-width:52ch}
+.fgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.span2{grid-column:1/-1}
+@media(max-width:560px){.fgrid{grid-template-columns:minmax(0,1fr)}}
+.note{background:color-mix(in srgb,var(--acc) 9%,transparent);border:1px solid color-mix(in srgb,var(--acc) 32%,transparent);padding:10px 14px;border-radius:12px;font-size:14px;margin:14px 0}
+.code{font:700 22px/1 Manrope,sans-serif;letter-spacing:.08em;color:var(--acc)}
+.bar{height:10px;border-radius:99px;background:var(--ln);overflow:hidden;display:flex}
+.bar i{display:block;height:100%;transition:width .5s}
+.bar.lg{height:12px}
+.empty{text-align:center;display:grid;gap:14px;justify-items:center;padding:40px 20px}
+.loader{min-height:80vh;display:grid;place-content:center;justify-items:center;gap:14px}
+.ld-seal{width:56px;height:56px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#a8323f,#6d1824 70%);animation:pulse 1.4s infinite}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:70;width:100%;height:100%}
+#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,30px);opacity:0;background:var(--ink);color:var(--on);padding:12px 20px;border-radius:99px;font-weight:600;z-index:95;transition:.3s;pointer-events:none;max-width:90vw;text-align:center}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+.ov{position:fixed;inset:0;background:#000a;z-index:85;display:grid;place-items:center;padding:16px;animation:fade .2s}
+.md{width:min(100%,560px);max-height:90vh;overflow:auto;animation:rise .3s}
+.md h3{margin-bottom:8px}
+fieldset{border:1px solid var(--ln);border-radius:12px;padding:8px 14px;margin:0}
+legend{color:var(--mu);font-size:14px;font-weight:600;padding:0 6px}
+.ck{display:flex;gap:10px;align-items:center;padding:6px 0}
+.ck input{width:20px;height:20px;min-height:0;accent-color:var(--acc)}
+.cpy{min-height:180px;font-size:13px;margin:12px 0}
+.qr{background:#fff;padding:16px;border-radius:12px;display:grid;place-items:center;margin:14px 0}
+.qr svg{width:min(70vw,260px);height:auto}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--ln);vertical-align:top}
+th{color:var(--mu);font-size:13px;font-weight:600}
+tr.click{cursor:pointer}tr.click:hover td{background:var(--sf2)}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--ln)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;white-space:normal;color:var(--mu)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+
+<style>
+/* Envelope */
+.env{position:relative;width:min(84vw,400px);aspect-ratio:3/2;margin:0 auto;perspective:1200px;transition:transform .6s,opacity .6s}
+.env-back{position:absolute;inset:0;background:#2b2336;border-radius:8px;box-shadow:0 40px 70px -30px #000}
+.env-card{position:absolute;left:6%;right:6%;top:7%;bottom:6%;background:linear-gradient(#fcf8ee,#f1e6cc);border-radius:4px;color:#2a2230;display:grid;place-content:center;justify-items:center;gap:4px;text-align:center;padding:8%;z-index:1;transition:transform 1s cubic-bezier(.2,.8,.2,1) .6s}
+.ec-k{font-size:12px;color:#8a6d3b;font-weight:700}
+.ec-t{font:600 clamp(20px,5vw,28px)/1.05 'Cormorant Garamond',Georgia,serif;color:#241c2b}
+.ec-d{font-size:12px;color:#6f6274}
+.env-front{position:absolute;inset:0;z-index:2;border-radius:8px;background:linear-gradient(160deg,#3d3150,#2f2640);clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%)}
+.env-flap{position:absolute;left:0;right:0;top:0;height:60%;z-index:3;background:linear-gradient(#4a3d5b,#3a2f4a);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .7s cubic-bezier(.6,0,.3,1) .15s,z-index 0s .5s}
+.seal{position:absolute;left:50%;top:60%;transform:translate(-50%,-50%);z-index:4;width:72px;height:72px;border-radius:50%;border:0;background:none;cursor:pointer;padding:0;display:grid;place-items:center}
+.seal::after{content:'';position:absolute;inset:-6px;border-radius:50%;border:1px solid color-mix(in srgb,var(--acc) 70%,transparent);animation:ring 2.2s infinite}
+.seal .sh{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 35% 30%,#b03a47,#6d1824 72%);box-shadow:0 4px 10px #0007,inset 0 0 0 4px #0002;transition:transform .55s cubic-bezier(.3,.6,.3,1),opacity .55s}
+.seal .l{clip-path:inset(0 50% 0 0)}.seal .r{clip-path:inset(0 0 0 50%)}
+.seal i{position:relative;font:italic 600 32px/1 'Cormorant Garamond',Georgia,serif;color:#ecd29b;transition:opacity .3s}
+.env.open .env-flap{transform:rotateX(180deg);z-index:0}
+.env.open .env-card{transform:translateY(-58%)}
+.env.open .seal::after{display:none}
+.env.open .seal .l{transform:translate(-46px,40px) rotate(-50deg);opacity:0}
+.env.open .seal .r{transform:translate(46px,40px) rotate(50deg);opacity:0}
+.env.open .seal i{opacity:0}
+.env.zoom{transform:scale(1.18) translateY(-10%);opacity:0}
+.env.pv{animation:fl 5s ease-in-out infinite}
+.env.pv .env-card{transform:translateY(-24%)}
+.env.pv .seal{cursor:default}
+.stage{min-height:100vh;display:grid;place-content:center;justify-items:center;gap:30px;padding:24px 16px;text-align:center}
+.st-from{font:italic 500 26px 'Cormorant Garamond',Georgia,serif;color:var(--acc)}
+.st-hint{color:var(--mu);font-size:14px;animation:pulse 2s infinite;transition:opacity .3s}
+/* Invitation card */
+.stage-wrap{min-height:100vh;display:grid;place-items:center;padding:28px 16px}
+.inv{display:grid;place-items:center;padding:4px 0 24px}
+.inv-card{position:relative;width:min(100%,560px);background:var(--paper);color:#2a2230;border-radius:6px;padding:clamp(34px,7vw,56px) clamp(22px,6vw,52px);text-align:center;box-shadow:0 50px 90px -40px #000,inset 0 0 0 1px #e6d7b5;animation:rise .9s cubic-bezier(.2,.8,.2,1)}
+.inv-card::before{content:'';position:absolute;inset:12px;border:1px solid #c9ad74;border-radius:3px;pointer-events:none}
+.inv-k{font-size:13px;color:#8a6d3b;font-weight:700}
+.orn{display:flex;align-items:center;gap:12px;justify-content:center;color:#b0904f;margin:12px 0 4px;font-size:14px}
+.orn::before,.orn::after{content:'';height:1px;width:56px;background:currentColor}
+.inv-card h1{color:#241c2b;font-size:clamp(40px,9vw,62px);margin:6px 0 14px}
+.inv-date{font:600 21px/1.3 'Cormorant Garamond',Georgia,serif;color:#2a2230}
+.inv-loc{color:#5a4f60;margin-top:4px}
+.inv-text{max-width:42ch;margin:20px auto 0;color:#4a4050;white-space:pre-line}
+.inv-dress{margin-top:14px;color:#4a4050}.inv-dress span{font-weight:700;color:#8a6d3b;margin-right:6px}
+.inv-host{font:italic 600 24px 'Cormorant Garamond',Georgia,serif;color:#3a2f40;margin-top:18px}
+.inv-host::before{content:'– '}
+.inv-dl{font-size:14px;color:#7d6f82;margin-top:10px}
+.cta{display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap;margin-top:26px}
+.cta .linkbtn{color:#8a6d3b;width:100%}
+.cdw{margin-top:22px}
+.cd{display:flex;justify-content:center;gap:8px}
+.cd div{min-width:60px;padding:10px 6px;border-radius:10px;background:#efe5cf}
+.cd b{display:block;font:600 30px/1 'Cormorant Garamond',Georgia,serif;color:#241c2b}
+.cd span{font-size:12px;color:#7d6f82}
+.cd-l{margin-top:6px;font-size:14px;color:#7d6f82}
+.cdw.dark .cd{justify-content:flex-start}
+.cdw.dark .cd div{background:var(--sf2);border:1px solid var(--ln);min-width:70px}
+.cdw.dark .cd b{color:var(--ink);font-size:36px}.cdw.dark .cd span,.cdw.dark .cd-l{color:var(--mu)}
+</style>
+
+<style>
+/* Create */
+.cr-hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:36px;align-items:center;padding:clamp(28px,6vw,64px) 0 clamp(28px,4vw,48px)}
+.cr-hero h1{font-size:clamp(40px,7vw,56px);margin-bottom:16px}
+.cr-env{padding-top:30px}
+.wiz{display:grid;gap:22px;max-width:780px;margin:0 auto 36px}
+.wz-head{display:flex;align-items:center;gap:14px}
+.wz-head .prog{flex:1}
+.prog{height:4px;background:var(--ln);border-radius:9px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--acc);transition:width .4s}
+.wz-body{display:grid;gap:18px;animation:inr .35s}
+.occ{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:10px}
+.occ-b{display:grid;justify-items:center;gap:10px;padding:20px 10px;border-radius:14px;border:1px solid var(--ln);background:var(--sf2);color:var(--ink);font:600 15px Manrope,sans-serif;cursor:pointer}
+.occ-b svg{color:var(--acc)}
+.occ-b[aria-pressed=true]{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 14%,var(--sf2))}
+.lk{display:grid;gap:10px;padding:16px;border:1px solid var(--ln);border-radius:14px;background:var(--sf2)}
+.lk-l{font-size:14px;color:var(--mu);font-weight:600}
+.lk-row{display:flex;gap:8px}.lk-row input{flex:1;font-size:14px}
+.succ{display:grid;gap:16px}
+.mine{max-width:780px;margin:0 auto}
+.mrow{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;padding:14px 0;border-bottom:1px solid var(--ln)}
+.mrow>div:first-child{display:grid}
+/* Sheet */
+.sheet{position:fixed;inset:0;z-index:60;background:var(--bg);display:grid;grid-template-rows:auto 1fr auto}.sheet.enter{animation:fade .25s}
+.sh-top{display:flex;align-items:center;gap:14px;padding:calc(12px + env(safe-area-inset-top)) 18px 12px}
+.sh-top .prog{flex:1}
+.sh-body{overflow:auto;padding:24px 20px;display:grid;align-content:center}
+.step{width:min(100%,560px);margin:0 auto;display:grid;gap:18px}
+.step h2{font-size:clamp(32px,6.5vw,44px)}
+.step.in-r{animation:inr .35s cubic-bezier(.2,.8,.2,1)}.step.in-l{animation:inl .35s cubic-bezier(.2,.8,.2,1)}
+.sub{color:var(--mu);margin-top:-8px}
+.big{font-size:20px;min-height:58px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;align-items:center;gap:14px;text-align:left;padding:16px 18px;border-radius:14px;border:1px solid var(--ln);background:var(--sf);color:var(--ink);font:600 17px Manrope,sans-serif;cursor:pointer;min-height:62px;transition:border-color .2s,background .2s}
+.opt:disabled{opacity:.4;cursor:default}
+.opt .dot{width:22px;height:22px;border-radius:50%;border:2px solid var(--ln);flex:none;transition:.2s}
+.opt[aria-pressed=true]{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 13%,var(--sf))}
+.opt[aria-pressed=true] .dot{border-color:var(--acc);background:radial-gradient(circle,var(--acc) 45%,transparent 50%)}
+.chips.lg .chip{min-height:50px;padding:10px 18px;font-size:16px}
+.counter{display:flex;align-items:center;gap:20px}
+.counter b{font:600 52px/1 'Cormorant Garamond',Georgia,serif;min-width:44px;text-align:center}
+.counter .btn{width:56px;height:56px;padding:0;font-size:24px}
+.sum{display:grid;margin:0}
+.sum div{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--ln)}
+.sum dt{color:var(--mu);font-size:14px}.sum dd{margin:0;font-weight:600;white-space:pre-line;overflow-wrap:anywhere}
+@media(max-width:480px){.sum div{grid-template-columns:minmax(0,1fr);gap:2px}}
+.pvtag{justify-self:start;background:var(--acc);color:var(--on);padding:2px 10px;border-radius:99px;font-size:13px;font-weight:700}
+.sh-nav{display:flex;justify-content:space-between;gap:12px;padding:14px 18px calc(14px + env(safe-area-inset-bottom));border-top:1px solid var(--ln)}
+.done .step{text-align:center;justify-items:center}
+.done .orn{color:var(--acc)}
+</style>
+
+<style>
+/* Guest + plan */
+.me-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px}
+.me-grid .card{display:grid;gap:14px;align-content:start}
+.plain{margin:0;padding:0;list-style:none;display:grid}
+.plain li{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--ln)}
+.glist{list-style:none;margin:12px 0 0;padding:0;display:grid}
+.glist li{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--ln)}
+.glist li>span:nth-child(2){flex:1}
+.av{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--sf2);color:var(--acc);font:600 19px 'Cormorant Garamond',Georgia,serif;flex:none}
+.plan{display:grid;gap:14px}
+.ptools{display:grid;gap:12px}
+.ptools input[type=search]{flex:1 1 200px;width:auto}
+.ptools select{flex:0 1 170px;width:auto}
+.scrollx{flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
+.scrollx::-webkit-scrollbar{display:none}
+.scrollx .chip{flex:none}
+.cnt{margin-left:7px;opacity:.6;font-size:12px}
+.pprog{display:grid;gap:12px}
+.cbars{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px 22px}
+.cb{display:grid;grid-template-columns:minmax(0,6.5em) minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14px}
+.items{display:grid;gap:10px}
+.item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 14px;align-items:center;background:var(--sf);border:1px solid var(--ln);border-left:3px solid var(--ln);border-radius:14px;padding:14px 16px;animation:fade .3s}
+.item.s-taken{border-left-color:var(--acc)}
+.item.s-done{border-left-color:var(--may)}
+.item.s-done .it-t{text-decoration:line-through;color:var(--mu)}
+.it-t{font-weight:700;font-size:16px;overflow-wrap:anywhere}
+.qty{color:var(--acc);font-weight:700}
+.it-m{display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:14px;margin-top:4px}
+.tag{font-size:12px;font-weight:700;padding:2px 9px;border-radius:99px;background:var(--sf2);color:var(--mu)}
+.it-act{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.assign{width:auto;min-height:40px;padding:6px 10px;font-size:14px;max-width:170px}
+@media(max-width:600px){.item{grid-template-columns:minmax(0,1fr)}.it-act{justify-content:flex-start}}
+.dup{font-size:14px;color:var(--acc)}
+.addf{display:grid;gap:14px}
+/* Dashboard */
+.ov-hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:22px;align-items:end;margin:6px 0 20px}
+.ov-hero h1{margin:6px 0 16px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:20px}
+.stat{background:var(--sf);border:1px solid var(--ln);border-radius:var(--r);padding:16px 18px}
+.stat b{display:block;font:600 46px/1 'Cormorant Garamond',Georgia,serif}
+.stat:first-child b{color:var(--acc)}
+.stat span{color:var(--mu);font-size:14px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px;align-items:start}
+.grid2>.card{display:grid;gap:12px;align-content:start}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;font-weight:600}
+.feed{list-style:none;margin:0;padding:0}
+.feed li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--ln);font-size:15px}
+.feed li span:last-child{flex:none}
+.hb{display:grid;gap:8px}
+.hbr{display:grid;grid-template-columns:minmax(0,8em) minmax(0,1fr) 2em;gap:10px;align-items:center;font-size:14px}
+.hbr b{text-align:right}
+.ans{list-style:none;padding:0;margin:0;display:grid;max-height:280px;overflow:auto}
+.ans li{display:grid;gap:2px;padding:8px 0;border-bottom:1px solid var(--ln);font-size:14px}
+.big-n{font:600 50px/1 'Cormorant Garamond',Georgia,serif;color:var(--acc)}
+.qlist{display:grid;gap:8px;margin-top:18px}
+.qrow{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid var(--ln);border-radius:14px;background:var(--sf2)}
+.qrow.off{opacity:.55}
+.qrow.fixed{background:none;border-style:dashed}
+.qrow.drag{outline:2px dashed var(--acc)}
+.qm{flex:1;display:grid}
+.qmv{display:flex;flex-direction:column;gap:4px}
+.qmv .icon{width:34px;height:34px}
+.qh{width:34px;text-align:center;color:var(--mu)}
+.qedit{padding:16px;border:1px solid var(--acc);border-radius:14px;margin:0 0 6px}
+@media(max-width:560px){.qrow{flex-wrap:wrap}.qrow .qm{flex:1 1 calc(100% - 60px)}}
+.tx-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:22px;align-items:start}
+.tx-pv{position:sticky;top:84px;display:grid;gap:8px}
+.tx-pv .inv-card{animation:none}
+@media(max-width:900px){.tx-grid{grid-template-columns:minmax(0,1fr)}.tx-pv{position:static}}
+.sw{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0 18px}
+.swb{display:inline-flex;align-items:center;gap:8px;padding:6px 14px 6px 6px;border-radius:99px;border:1px solid var(--ln);background:var(--sf2);color:var(--ink);font:600 14px Manrope,sans-serif;cursor:pointer;min-height:44px}
+.swb i{width:30px;height:30px;border-radius:50%;display:block}
+.swb[aria-pressed=true]{border-color:var(--ink)}
+.tg-list{display:grid;gap:16px}
+.danger-z{border-color:color-mix(in srgb,var(--no) 40%,var(--ln))}
+.cats{margin-bottom:14px}
+.chip.static{gap:4px;cursor:default;padding-right:4px}
+.chip .x{border:0;background:none;color:var(--mu);width:32px;height:32px;border-radius:50%;cursor:pointer;font-size:13px}
+</style>
+<style>
+/* Textures (generated at start) and multi-person items */
+.card,.stat,.tabs{background-image:var(--tex-velvet,none);background-size:240px}
+.btn.gold{background-image:var(--tex-foil,none);background-size:cover;background-blend-mode:soft-light;box-shadow:inset 0 1px 0 #fff6,0 6px 18px -8px color-mix(in srgb,var(--acc) 70%,transparent)}
+.tabs button[aria-selected=true]{background-image:var(--tex-foil,none);background-size:cover;background-blend-mode:soft-light}
+.inv-card,.env-card{background:var(--tex-paper,none) 0 0/320px,linear-gradient(#fcf8ee,#f1e6cc)}
+.inv-card::before{border:1px solid #c2a065;box-shadow:0 0 0 3px var(--paper),0 0 0 4px #d9c08a}
+input:disabled{opacity:.4}
+.inv-k,.orn,.ec-k,.inv-dress span{background:var(--tex-foil-dk,none) center/220px,#8a6d3b;-webkit-background-clip:text;background-clip:text;color:transparent}
+.orn::before,.orn::after{background:#b0904f}
+.env-back{background:var(--tex-linen,none) 0 0/160px,#2b2336}
+.env-front{background:var(--tex-linen,none) 0 0/160px,linear-gradient(160deg,#3d3150,#2f2640)}
+.env-flap{background:var(--tex-linen,none) 0 0/160px,linear-gradient(#4a3d5b,#3a2f4a)}
+.seal .sh{background:var(--tex-wax,none) center/cover,radial-gradient(circle at 35% 30%,#b03a47,#6d1824 72%)}
+.seal i{background:var(--tex-foil,none) center/cover,#ecd29b;background-blend-mode:soft-light;-webkit-background-clip:text;background-clip:text;color:transparent}
+.cr-hero h1,.ov-hero h1{background:var(--tex-foil,none) center/400px,var(--ink);background-blend-mode:soft-light;-webkit-background-clip:text;background-clip:text;color:transparent}
+.item.s-open{border-left-color:var(--acc)}.item.s-taken{border-left-color:var(--ln)}
+.item.inf{border-left-style:dashed}
+.need{color:var(--acc);font-weight:700}
+.pips{display:inline-flex;gap:4px;align-items:center}
+.pips i{width:9px;height:9px;border-radius:50%;border:1.5px solid var(--acc)}
+.pips i.on{background:var(--acc)}
+.tks{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.tk{display:inline-flex;align-items:center;gap:2px;font-size:13px;font-weight:600;padding:4px 10px;border-radius:99px;background:color-mix(in srgb,var(--acc) 15%,transparent)}
+.tk.dn{background:color-mix(in srgb,var(--may) 18%,transparent)}
+.tk .x{width:26px;height:26px;margin:-4px -6px -4px 0;border:0;background:none;color:var(--mu);cursor:pointer;border-radius:50%;font-size:12px}
+</style>
+<style>
+/* Motion layer */
+.seal{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.seal .sh{transform:scale(calc(1 + var(--ch,0)*.12));box-shadow:0 0 calc(var(--ch,0)*34px) calc(var(--ch,0)*6px) rgba(236,210,155,calc(var(--ch,0)*.65)),0 4px 10px #0007,inset 0 0 0 4px #0002}
+.sring{position:absolute;inset:-14px;width:calc(100% + 28px);height:calc(100% + 28px);transform:rotate(-90deg);pointer-events:none;overflow:visible}
+.sring circle{fill:none;stroke:var(--acc);stroke-width:3;stroke-linecap:round;stroke-dasharray:289;stroke-dashoffset:calc(289px * (1 - var(--ch,0)));opacity:min(1,calc(var(--ch,0) * 3))}
+.env.open .sring{display:none}
+.inv-card{transform:perspective(1000px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .3s ease-out}
+.inv-card::after{content:'';position:absolute;inset:0;border-radius:6px;pointer-events:none;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.5) 47%,rgba(255,236,190,.3) 53%,transparent 65%);background-size:260% 100%;background-position:var(--sx,120%) 0;opacity:var(--so,0);transition:opacity .4s}
+.inv-card.pv{transform:none}.inv-card.pv::after{display:none}
+.cd b.flip{animation:flip .5s cubic-bezier(.3,1.5,.5,1)}
+@keyframes flip{from{transform:perspective(220px) rotateX(-95deg);opacity:.15}}
+.step{position:relative}
+.stamp{position:absolute;right:2%;top:-8px;font:800 24px/1 Manrope,sans-serif;color:var(--acc);border:3px solid var(--acc);padding:8px 16px;border-radius:10px;transform:rotate(-12deg);animation:stamp .55s cubic-bezier(.2,1.6,.4,1) both;pointer-events:none;background:color-mix(in srgb,var(--bg) 75%,transparent)}
+.done .stamp{position:static;justify-self:center;margin-bottom:6px}
+@keyframes stamp{from{transform:rotate(-12deg) scale(2.8);opacity:0}}
+.avs{display:flex;padding-left:8px}
+.avs .av{margin-left:-8px;border:2px solid var(--bg);width:46px;height:46px;font-size:22px}
+.av.me{background:var(--acc);color:var(--on)}
+.pop{animation:pop .5s cubic-bezier(.2,1.6,.4,1) both}
+.pips i.pop{animation-delay:.35s}.tk.pop{animation:fade .3s .45s both}
+@keyframes pop{from{transform:scale(0)}}
+.fly{position:fixed;z-index:75;pointer-events:none;font-size:13px;font-weight:700;padding:4px 10px;border-radius:99px;background:var(--acc);color:var(--on);white-space:nowrap}
+.item{animation:none;position:relative;overflow:hidden}
+.item.shine::after{content:'';position:absolute;inset:0;background:linear-gradient(105deg,transparent 30%,color-mix(in srgb,var(--acc) 38%,transparent) 50%,transparent 70%);transform:translateX(-100%);animation:sweep 1s ease-out forwards;pointer-events:none}
+@keyframes sweep{to{transform:translateX(100%)}}
+.pgrid{display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr);gap:22px;align-items:center}
+@media(max-width:640px){.pgrid{grid-template-columns:minmax(0,1fr)}.plate{width:min(100%,260px);margin:0 auto}}
+.plate svg{width:100%;height:auto;display:block}
+.por{transition:transform .9s cubic-bezier(.2,1.4,.4,1),opacity .6s;transform-box:fill-box;transform-origin:center}
+.plab{font:700 15px Manrope,sans-serif;fill:var(--mu)}.plab b{fill:var(--acc)}
+#live{position:fixed;left:50%;top:calc(12px + env(safe-area-inset-top));transform:translate(-50%,-160%);z-index:96;background:var(--tex-foil,none) center/cover,var(--acc);background-blend-mode:soft-light;color:var(--on);font-weight:700;padding:10px 20px;border-radius:99px;box-shadow:0 12px 30px -10px #000;transition:transform .5s cubic-bezier(.2,1.4,.4,1);max-width:90vw;text-align:center;pointer-events:none}
+#live.on{transform:translate(-50%,0)}
+.tabs{position:relative}
+.tabs button{position:relative;z-index:1;transition:color .3s}
+.tabs.ready button[aria-selected=true]{background:none}
+.tab-ind{position:absolute;top:4px;bottom:4px;left:0;width:0;border-radius:999px;background:var(--tex-foil,none) center/cover,var(--acc);background-blend-mode:soft-light;transition:transform .5s cubic-bezier(.3,1.3,.5,1),width .5s cubic-bezier(.3,1.3,.5,1)}
+.tabs:not(.ready) .tab-ind{display:none}
+.tin{animation:tin .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes tin{from{opacity:0;transform:translateY(14px)}}
+.ny{position:fixed;inset:0;z-index:68;display:grid;place-content:center;text-align:center;padding:24px;background:radial-gradient(circle at 50% 42%,color-mix(in srgb,var(--acc) 26%,transparent),rgba(15,13,21,.93) 70%);animation:fade .8s;cursor:pointer}
+.ny h1{font-size:clamp(52px,13vw,120px);background:var(--tex-foil,none) center/500px,var(--acc);background-blend-mode:soft-light;-webkit-background-clip:text;background-clip:text;color:transparent;animation:rise 1.2s cubic-bezier(.2,.8,.2,1)}
+.ny p{margin-top:14px}
+</style>
+</head>
+<body>
+<canvas id="bg" aria-hidden="true"></canvas>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div id="app"><div class="loader"><div class="ld-seal"></div><p class="mu">Einen Moment …</p></div></div>
+<div id="sheet"></div>
+<div id="modal"></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="live" role="status" aria-live="polite"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s),app=$('#app'),sheet=$('#sheet');
+const E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const APP_URL='https://claude.ai/artifact/1VNJ7f7s8nSjsZBe1UK3Ro';
+/* Firebase web config for the self-hosted version (GitHub Pages). Inside claude.ai the built-in database is used instead. */
+const FB_CONFIG={apiKey:"AIzaSyCNHjvPnSBn_TiNi2_vm3E-zaEdVZVy064",authDomain:"soiree-einladungen.firebaseapp.com",projectId:"soiree-einladungen",storageBucket:"soiree-einladungen.firebasestorage.app",messagingSenderId:"447407401867",appId:"1:447407401867:web:9bd792101f42134f989d8e"};
+const FB_VER='10.12.2';
+const loadScript=src=>new Promise((res,rej)=>{const sc=document.createElement('script');sc.src=src;sc.onload=res;sc.onerror=rej;document.head.appendChild(sc)});
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const CH='ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+const gen=n=>Array.from(crypto.getRandomValues(new Uint32Array(n)),x=>CH[x%CH.length]).join('');
+const clone=o=>JSON.parse(JSON.stringify(o));
+
+/* ---------- storage: localStorage with memory fallback ---------- */
+const mem=new Map();
+const ls={
+ get(k){let v=null;try{v=localStorage.getItem(k)}catch{}if(v==null)v=mem.get(k)??null;try{return v==null?null:JSON.parse(v)}catch{return null}},
+ set(k,v){const s=JSON.stringify(v);mem.set(k,s);try{localStorage.setItem(k,s)}catch{}},
+ del(k){mem.delete(k);try{localStorage.removeItem(k)}catch{}},
+ keys(){let a=[...mem.keys()];try{a=a.concat(Object.keys(localStorage))}catch{}return[...new Set(a)]}
+};
+
+/* ---------- data store: shared db, or this device as fallback ---------- */
+const S={mode:'local',kind:'local',db:null,uid:null,subs:new Set(),
+ async init(){
+  const c=window.claude;
+  const to=ms=>new Promise(r=>setTimeout(()=>r(null),ms));
+  if(c&&typeof c.use==='function'){
+   try{this.db=await Promise.race([c.use('db'),to(15000)])}catch{this.db=null}
+   if(this.db){this.mode='db';this.kind='claude';
+    try{const u=await Promise.race([c.use('user'),to(6000)]);if(u&&u.id)this.uid=await Promise.race([u.id(),to(6000)])}catch{}
+   }
+  }else if(FB_CONFIG){
+   try{const b=`https://www.gstatic.com/firebasejs/${FB_VER}/`;await loadScript(b+'firebase-app-compat.js');await Promise.all([loadScript(b+'firebase-auth-compat.js'),loadScript(b+'firebase-firestore-compat.js')]);
+    const fb=window.firebase;if(!fb.apps.length)fb.initializeApp(FB_CONFIG);const auth=fb.auth();
+    await auth.setPersistence(fb.auth.Auth.Persistence.LOCAL).catch(()=>{});
+    if(!auth.currentUser){const u=await new Promise(r=>{const un=auth.onAuthStateChanged(x=>{un();r(x)})});if(!u)await auth.signInAnonymously()}
+    this.uid=auth.currentUser.uid;this.db=fb.firestore();this.mode='db';this.kind='fb'}
+   catch(e){console.warn('Firebase nicht erreichbar',e);this.db=null;this.mode='local';this.kind='local';this.uid=null}
+  }
+  if(!this.uid){this.uid=ls.get('evx:uid');if(!this.uid){this.uid=gen(14);ls.set('evx:uid',this.uid)}}
+ },
+ async get(p){if(this.mode==='db'){const s=await this.db.doc(p).get();return s.exists?clone(s.data()):null}return ls.get('evx:'+p)},
+ async set(p,v){if(this.mode==='db')return this.db.doc(p).set(clone(v));ls.set('evx:'+p,v);this.emit()},
+ async del(p){if(this.mode==='db')return this.db.doc(p).delete();ls.del('evx:'+p);this.emit()},
+ watchCol(p,cb){
+  if(this.mode==='db')return this.db.collection(p).onSnapshot(q=>cb(q.docs.map(d=>({...clone(d.data()),id:d.id}))),e=>console.warn(e));
+  const f=()=>{const pre='evx:'+p+'/';cb(ls.keys().filter(k=>k.startsWith(pre)&&!k.slice(pre.length).includes('/')).map(k=>({...ls.get(k),id:k.slice(pre.length)})))};
+  f();this.subs.add(f);return()=>this.subs.delete(f)},
+ watchDoc(p,cb){
+  if(this.mode==='db')return this.db.doc(p).onSnapshot(s=>cb(s.exists?clone(s.data()):null,s.metadata||{}),e=>console.warn(e));
+  const f=()=>cb(ls.get('evx:'+p),{fromCache:false});f();this.subs.add(f);return()=>this.subs.delete(f)},
+ emit(){this.subs.forEach(f=>f())}
+};
+addEventListener('storage',()=>{if(S.mode==='local')S.emit()});
+
+/* ---------- presets ---------- */
+const OCC={
+ silvester:{label:'Silvester',title:'Silvester 2026',date:'2026-12-31',time:'20:00',icon:'spark',text:'Lass uns das alte Jahr gemeinsam verabschieden und um Mitternacht auf das neue anstoßen. Es gibt ein Buffet, zu dem jeder etwas beiträgt – und natürlich Feuerwerk.',dress:'Festlich, gern mit Glitzer'},
+ geburtstag:{label:'Geburtstag',title:'Mein Geburtstag',icon:'cake',text:'Ich werde ein Jahr älter und möchte das mit dir feiern. Bring gute Laune mit – für Essen und Getränke sorgen wir gemeinsam.',dress:''},
+ dinner:{label:'Dinner',title:'Dinner bei uns',icon:'glass',text:'Ein langer Tisch, gutes Essen und gute Gespräche. Wir freuen uns auf einen Abend mit dir.',dress:'Smart casual'},
+ sommer:{label:'Gartenfest',title:'Sommerfest im Garten',icon:'sun',text:'Lichterketten, Grill und laue Abendluft: Feier mit uns den Sommer.',dress:'Leicht und luftig'},
+ eigen:{label:'Eigener Anlass',title:'Unser Fest',icon:'star',text:'Wir laden dich herzlich ein und freuen uns, wenn du dabei bist.',dress:''}
+};
+const sv=d=>`<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const IC={
+ spark:sv('<path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M5.6 18.4l2.8-2.8M15.6 8.4l2.8-2.8"/>'),
+ cake:sv('<path d="M4 20h16M5 20v-7h14v7M5 16c2 1.5 4-1.5 7 0s5-1.5 7 0M12 13V9M12 6.6c-.9-.8-.9-1.9 0-3.1.9 1.2.9 2.3 0 3.1z"/>'),
+ glass:sv('<path d="M8 3h8l-1 7a3 3 0 0 1-6 0L8 3zM12 13v7M8.5 20h7"/>'),
+ sun:sv('<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>'),
+ star:sv('<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4l-5.3 3 1.2-6-4.5-4.1 6-.7z"/>')
+};
+const CATS=['Vorspeise','Hauptgang','Dessert','Getränke','Deko','Equipment','Aufgaben'];
+const SEEDS={
+ silvester:[['Sekt zum Anstoßen','Getränke',3],['Raclette-Käse','Hauptgang',1],['Salat','Vorspeise',1,2],['Fingerfood fürs Buffet','Vorspeise',1,0],['Dessert','Dessert',1,2],['Gläser','Equipment',1],['Wunderkerzen','Deko',1],['Musikbox','Equipment',1],['Aufräumen am 1. Januar','Aufgaben',1,3]],
+ def:[['Salat','Vorspeise',1,2],['Fingerfood','Vorspeise',1,0],['Hauptgericht','Hauptgang',1],['Dessert','Dessert',1],['Getränke','Getränke',2],['Deko','Deko',1],['Aufbau','Aufgaben',1]]
+};
+const defQs=occ=>[
+ {id:'diet',type:'multi',label:'Wie isst du?',options:['Alles','Vegetarisch','Vegan','Glutenfrei','Laktosefrei'],required:false,on:true,builtin:true},
+ {id:'allergy',type:'text',label:'Hast du Allergien oder Unverträglichkeiten?',options:[],required:false,on:true,builtin:true},
+ {id:'stay',type:'yesno',label:'Möchtest du hier übernachten?',options:[],required:false,on:occ==='silvester',builtin:true},
+ {id:'arrive',type:'time',label:'Wann kommst du ungefähr an?',options:[],required:false,on:true,builtin:true},
+ {id:'music',type:'text',label:'Welcher Song darf nicht fehlen?',options:[],required:false,on:true,builtin:true},
+ {id:'note',type:'textarea',label:'Möchtest du uns noch etwas sagen?',options:[],required:false,on:true,builtin:true}
+];
+const QT={text:'Kurzer Text',textarea:'Langer Text',number:'Zahl',yesno:'Ja / Nein',single:'Einfachauswahl',multi:'Mehrfachauswahl',date:'Datum',time:'Uhrzeit'};
+const ACC=[['Champagner','#dcc28e'],['Rosé','#e8aeb0'],['Silber','#c9cdd8'],['Koralle','#f0a07e'],['Flieder','#bba8e6']];
+const SL={yes:'Zugesagt',maybe:'Vielleicht',no:'Abgesagt'};
+
+/* ---------- state ---------- */
+const st={view:'create',code:'',admin:false,ev:null,rsvps:[],items:[],missing:false,rLoaded:false,
+ tab:'invite',atab:'over',gstage:null,draft:null,step:0,dir:'r',preview:false,preset:'',
+ pf:{cat:'all',status:'all',mine:false,q:''},gf:{q:'',status:'all'},
+ cw:null,created:null,openQ:null,unsub:[],dirty:false,mok:null};
+
+/* ---------- helpers ---------- */
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const todayPlus=n=>{const d=new Date();d.setDate(d.getDate()+n);return ymd(d)};
+const fmtDate=s=>{if(!s)return'';const[y,m,d]=String(s).split('-').map(Number);if(!d)return String(s);return new Intl.DateTimeFormat('de-DE',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(new Date(y,m-1,d))};
+const fmtShort=ts=>new Intl.DateTimeFormat('de-DE',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}).format(new Date(ts));
+const ago=ts=>{if(!ts)return'';const s=(Date.now()-ts)/1000;if(s<60)return'gerade eben';if(s<3600)return`vor ${Math.floor(s/60)} Min.`;if(s<86400)return`vor ${Math.floor(s/3600)} Std.`;return fmtShort(ts)};
+const link=(code,admin)=>(S.kind==='claude'&&APP_URL?APP_URL:location.href.split('#')[0].split('?')[0])+'#'+code+(admin?'-admin':'');
+const norm=s=>String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9ß]/g,'');
+const buzz=(p=15)=>{try{navigator.vibrate&&navigator.vibrate(p)}catch{}};
+const setPath=(o,p,v)=>{const k=p.split('.');let x=o;for(let i=0;i<k.length-1;i++)x=x[k[i]]=x[k[i]]||{};x[k[k.length-1]]=v};
+const isHost=()=>!!st.ev&&st.ev.host===S.uid;
+const me=()=>{const id=ls.get('evx:me:'+st.code);return st.rsvps.find(r=>r.uid&&r.uid===S.uid)||st.rsvps.find(r=>r.id===id)};
+const counts=()=>{let y=0,m=0,n=0,p=0;for(const r of st.rsvps){if(r.status==='yes'){y++;p+=1+(+r.plus||0)}else if(r.status==='maybe')m++;else n++}return{y,m,n,p}};
+const isFull=()=>st.ev.settings.maxGuests>0&&counts().p>=st.ev.settings.maxGuests;
+const closed=()=>!!st.ev.settings.deadline&&ymd(new Date())>st.ev.settings.deadline;
+function fmtA(q,v){if(v==null||v==='')return'';if(Array.isArray(v))return v.join(', ');if(q.type==='yesno')return v===true?'Ja':v===false?'Nein':'';if(q.type==='date'){const[y,m,d]=String(v).split('-');return d?`${+d}.${+m}.${y}`:String(v)}if(q.type==='time')return v+' Uhr';return String(v)}
+let lastAcc='';function applyAcc(){const a=st.ev?.theme?.acc,v=/^#[0-9a-f]{6}$/i.test(a||'')?a:'#dcc28e';document.documentElement.style.setProperty('--acc',v);if(v!==lastAcc){lastAcc=v;try{BG.recolor&&BG.recolor()}catch{}}}
+function normEv(d){const e={...d};
+ e.occ=OCC[d.occ]?d.occ:'eigen';e.title=String(d.title||'Unser Fest');
+ e.texts={invite:'',dress:'',thanks:'Wie schön, dass du dabei bist! Wir freuen uns auf dich.',decline:'Schade, dass du nicht kommen kannst. Danke für deine Rückmeldung!',...(d.texts||{})};
+ e.theme={acc:'#dcc28e',anim:true,countdown:true,...(d.theme||{})};
+ e.settings={deadline:'',maxGuests:0,plusOnes:true,maxPlus:3,plusLabel:'Bringst du jemanden mit?',plusNames:true,showGuestList:true,guestItems:true,...(d.settings||{})};
+ e.questions=Array.isArray(d.questions)?d.questions.map(q=>({options:[],...q,label:String(q.label||'Frage'),type:QT[q.type]?q.type:'text'})):defQs(e.occ);
+ e.cats=Array.isArray(d.cats)&&d.cats.length?d.cats.map(String):CATS.slice();return e}
+const normR=r=>({...r,name:String(r.name||'Gast'),status:['yes','maybe','no'].includes(r.status)?r.status:'maybe',plus:+r.plus||0,plusNames:Array.isArray(r.plusNames)?r.plusNames.map(String):[],answers:r.answers&&typeof r.answers==='object'?r.answers:{}});
+const normI=i=>{const tk=Array.isArray(i.takers)?i.takers.filter(t=>t&&t.rid).map(t=>({rid:String(t.rid),name:String(t.name||'Gast'),at:+t.at||0,done:!!t.done})):(i.who&&i.who.rid?[{rid:String(i.who.rid),name:String(i.who.name||'Gast'),at:+i.takenAt||0,done:i.status==='done'}]:[]);return{id:i.id,title:String(i.title||''),cat:String(i.cat||'Sonstiges'),qty:+i.qty||1,note:String(i.note||''),need:i.need===0?0:Math.max(1,+i.need||1),takers:tk,by:i.by,created:i.created}};
+
+/* ---------- toast, modal, copy ---------- */
+let tT;function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(tT);tT=setTimeout(()=>el.classList.remove('on'),2600)}
+function modal(html){$('#modal').innerHTML=`<div class="ov" data-act="ov"><div class="md card" role="dialog" aria-modal="true">${html}</div></div>`}
+function closeModal(){$('#modal').innerHTML='';st.mok=null}
+function ask(title,text,ok,fn){modal(`<h3>${E(title)}</h3><p class="mu">${E(text)}</p><div class="row end mt"><button class="btn ghost" data-act="mclose">Abbrechen</button><button class="btn danger" data-act="mok">${E(ok)}</button></div>`);st.mok=fn}
+async function copy(t,msg){try{await navigator.clipboard.writeText(t);toast(msg||'Kopiert')}catch{modal(`<h3>Zum Kopieren markieren</h3><textarea readonly class="cpy" id="cpy">${E(t)}</textarea><div class="row end"><button class="btn gold" data-act="mclose">Fertig</button></div>`);setTimeout(()=>{const a=$('#cpy');a&&a.select()},60)}}
+function qrModal(t){if(!window.qrcode)return toast('QR-Code ist gerade nicht verfügbar');try{const q=qrcode(0,'M');q.addData(t);q.make();modal(`<h3>QR-Code für deine Gäste</h3><p class="mu small">Zum Ausdrucken oder Abfotografieren.</p><div class="qr">${q.createSvgTag(6,2)}</div><div class="row end"><button class="btn gold" data-act="mclose">Fertig</button></div>`)}catch{toast('QR-Code konnte nicht erstellt werden')}}
+
+/* ---------- fireworks & confetti ---------- */
+const FX={c:$('#fx'),x:null,P:[],on:false,
+ init(){this.x=this.c.getContext('2d');this.size();addEventListener('resize',()=>this.size())},
+ size(){const d=Math.min(2,devicePixelRatio||1);this.c.width=innerWidth*d;this.c.height=innerHeight*d;this.x.setTransform(d,0,0,d,0,0)},
+ cols(){const a=getComputedStyle(document.documentElement).getPropertyValue('--acc').trim()||'#dcc28e';return[a,'#fff3d6','#f6dca0','#ffffff','#e9b9a6']},
+ burst(x,y,n,sp){const C=this.cols(),c=C[Math.random()*C.length|0];for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,s=Math.random()*sp+sp*.25;this.P.push({k:'s',x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:1,dl:.010+Math.random()*.012,c:Math.random()<.7?c:C[Math.random()*C.length|0],r:1.1+Math.random()*1.6})}},
+ rocket(){const W=innerWidth,H=innerHeight;this.P.push({k:'r',x:W*(.15+Math.random()*.7),y:H+10,vx:(Math.random()-.5)*1.4,vy:-(H*.012+6+Math.random()*4),ty:H*(.12+Math.random()*.3),c:'#fff3d6'})},
+ confetti(n){const C=this.cols(),W=innerWidth,H=innerHeight;for(let i=0;i<n;i++)this.P.push({k:'c',x:Math.random()*W,y:-20-Math.random()*H*.6,vx:(Math.random()-.5)*2,vy:2+Math.random()*3,a:Math.random()*6,va:(Math.random()-.5)*.3,w:6+Math.random()*6,h:3+Math.random()*4,c:C[Math.random()*C.length|0]})},
+ show(ms){if(RM)return;const end=Date.now()+(ms||3500);this.confetti(110);const go=()=>{if(Date.now()>end)return;this.rocket();if(Math.random()<.5)this.rocket();setTimeout(go,260+Math.random()*420)};go();this.start()},
+ shards(x,y){if(RM)return;const C=['#8e1f2d','#b03a47','#6d1824','#c85a63'];for(let i=0;i<28;i++){const a=Math.random()*Math.PI*2,s=1.5+Math.random()*5;this.P.push({k:'w',x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-2.5,a:Math.random()*6,va:(Math.random()-.5)*.4,r:3+Math.random()*6,c:C[Math.random()*C.length|0],l:1})}this.burst(x,y,50,3.4);this.start()},
+ pop(el){if(RM||!el)return;const r=el.getBoundingClientRect();this.burst(r.left+r.width/2,r.top+r.height/2,38,2.6);this.start()},
+ start(){if(this.on)return;this.on=true;const f=()=>{this.step();if(this.P.length)requestAnimationFrame(f);else{this.on=false;this.x.clearRect(0,0,innerWidth,innerHeight)}};requestAnimationFrame(f)},
+ step(){const x=this.x,W=innerWidth,H=innerHeight;x.globalCompositeOperation='destination-out';x.fillStyle='rgba(0,0,0,.24)';x.fillRect(0,0,W,H);const N=[];
+  for(const p of this.P){
+   if(p.k==='r'){p.x+=p.vx;p.y+=p.vy;p.vy*=.986;x.globalCompositeOperation='lighter';x.fillStyle=p.c;x.beginPath();x.arc(p.x,p.y,2,0,7);x.fill();if(p.y<=p.ty||p.vy>-1.6)this.burst(p.x,p.y,70+Math.random()*40|0,4.2);else N.push(p)}
+   else if(p.k==='s'){p.x+=p.vx;p.y+=p.vy;p.vx*=.975;p.vy=p.vy*.975+.05;p.l-=p.dl;if(p.l>0){x.globalCompositeOperation='lighter';x.globalAlpha=p.l;x.fillStyle=p.c;x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill();x.globalAlpha=1;N.push(p)}}
+   else if(p.k==='w'){p.x+=p.vx;p.y+=p.vy;p.vy+=.22;p.vx*=.98;p.a+=p.va;p.l-=.012;if(p.l>0&&p.y<H+20){x.globalCompositeOperation='source-over';x.globalAlpha=Math.min(1,p.l*1.5);x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle=p.c;x.beginPath();x.moveTo(-p.r,-p.r*.6);x.lineTo(p.r,-p.r*.2);x.lineTo(-p.r*.2,p.r);x.closePath();x.fill();x.restore();x.globalAlpha=1;N.push(p)}}
+   else{p.x+=p.vx+Math.sin(p.a)*.6;p.y+=p.vy;p.a+=p.va;if(p.y<H+20){x.globalCompositeOperation='source-over';x.save();x.translate(p.x,p.y);x.rotate(p.a);x.scale(1,Math.cos(p.a*1.3));x.fillStyle=p.c;x.fillRect(-p.w/2,-p.h/2,p.w,p.h);x.restore();N.push(p)}}
+  }
+  this.P=N}
+};
+
+/* ---------- shared pieces ---------- */
+function topbar(title,right,kick){return `<header class="top"><a class="brand" href="#" aria-label="Neues Event anlegen">Soirée</a><div class="tb-t">${kick?`<span class="mu small">${E(kick)}</span>`:''}<b>${E(title)}</b></div><div class="row">${right||''}</div></header>`}
+const demoNote=()=>`<p class="note">Demo-Modus: Gerade besteht keine Verbindung zur geteilten Datenbank. Alles wird nur auf diesem Gerät gespeichert.</p>`;
+const loaderHTML=()=>`<div class="loader"><div class="ld-seal"></div><p class="mu">Einen Moment …</p></div>`;
+const missingHTML=()=>`${topbar('Event nicht gefunden')}<main class="wrap"><section class="card empty mt"><h2>Event nicht gefunden</h2><p class="mu">Zum Code ${E(st.code)} gibt es kein Event – vielleicht wurde es gelöscht oder der Link ist unvollständig.</p><a class="btn gold" href="#">Neues Event anlegen</a></section></main>`;
+function envHTML(ev,pv){const mono=(String(ev.title||'E').trim().charAt(0)||'E').toUpperCase();const seal=`<span class="sh l"></span><span class="sh r"></span><i>${E(mono)}</i><svg class="sring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46"/></svg>`;
+ return `<div class="env${pv?' pv':''}" id="env"><div class="env-back"></div><div class="env-card"><span class="ec-k">Einladung</span><b class="ec-t">${E(ev.title)}</b><span class="ec-d">${E(fmtDate(ev.date))}</span></div><div class="env-front"></div><div class="env-flap"></div>${pv?`<span class="seal" aria-hidden="true">${seal}</span>`:`<button class="seal" data-act="open-env" aria-label="Umschlag öffnen">${seal}</button>`}</div>`}
+function cdTarget(){const ev=st.ev;if(!ev||!ev.date)return null;const[y,m,d]=ev.date.split('-').map(Number);const[h,mi]=(ev.time||'00:00').split(':').map(Number);return ev.occ==='silvester'?new Date(y,m-1,d+1,0,0):new Date(y,m-1,d,h||0,mi||0)}
+function cdHTML(dark){return `<div class="cdw${dark?' dark':''}" data-cd><div class="cd">${['Tage','Std.','Min.','Sek.'].map((l,i)=>`<div><b data-u="${i}">–</b><span>${l}</span></div>`).join('')}</div><p class="cd-l">${st.ev.occ==='silvester'?'bis Mitternacht':'bis es losgeht'}</p></div>`}
+function tick(){const t=cdTarget();if(!t)return;const s=Math.max(0,Math.floor((t-Date.now())/1000)),v=[Math.floor(s/86400),Math.floor(s%86400/3600),Math.floor(s%3600/60),s%60];
+ if(st.ev.occ==='silvester'&&!RM&&st.view!=='create'){if(s>0&&s<=60&&s%2===0){FX.rocket();if(s<=10)FX.rocket();FX.start()}if(st.prevS>0&&s===0)newYear()}st.prevS=s;
+ document.querySelectorAll('[data-cd]').forEach(el=>{if(s<=0){const l=el.querySelector('.cd-l');if(l)l.textContent=st.ev.occ==='silvester'?'Frohes neues Jahr!':'Es geht los!'}el.querySelectorAll('[data-u]').forEach(b=>{const nv=pad(v[+b.dataset.u]);if(b.textContent!==nv){const had=b.textContent!=='–';b.textContent=nv;if(had&&!RM){b.classList.remove('flip');void b.offsetWidth;b.classList.add('flip')}}})})}
+function newYear(){const d=document.createElement('div');d.className='ny';d.dataset.act='nyclose';d.innerHTML=`<div><h1>Frohes neues Jahr!</h1><p class="lead">${E(st.ev.title)}</p><p class="mu small">Tippen zum Schließen</p></div>`;document.body.appendChild(d);FX.show(14000);buzz([30,60,30,60,120])}
+setInterval(tick,1000);
+
+/* ---------- create ---------- */
+function newCW(occ){const o=OCC[occ],p=st.cw||{};return{step:0,occ,title:o.title,host:p.host||'',date:o.date||todayPlus(14),time:o.time||'19:00',loc:p.loc||'',text:o.text,dress:o.dress,seed:true}}
+function createHTML(){const c=st.cw||(st.cw=newCW('silvester'));const mine=ls.get('evx:mine')||[];
+ return `${topbar('Neues Event')}<main class="wrap">${S.mode==='local'?demoNote():''}
+ <section class="cr-hero"><div><h1>Neues Event anlegen</h1><p class="lead">Drei kurze Schritte, dann bekommst du den Link für deine Gäste – mit animierter Einladung, Anmeldung und gemeinsamer Mitbringliste.</p></div>
+ <div class="cr-env">${envHTML({title:c.title,date:c.date},true)}</div></section>
+ <section class="card wiz" id="wiz">${st.created?successHTML():wizHTML()}</section>
+ ${mine.length?`<section class="mine"><h3>Deine Events auf diesem Gerät</h3>${mine.map(m=>`<div class="mrow"><div><b>${E(m.title)}</b><span class="mu small">${E(fmtDate(m.date))} · Code ${E(m.code)}</span></div><div class="row"><a class="btn sm ghost" href="#${E(m.code)}">Einladung</a><a class="btn sm" href="#${E(m.code)}-admin">Dashboard</a></div></div>`).join('')}</section>`:''}
+ </main>`}
+function wizHTML(){const c=st.cw,s=c.step;let b='';
+ if(s===0)b=`<h2>Was feierst du?</h2><div class="occ">${Object.entries(OCC).map(([k,o])=>`<button class="occ-b" data-act="occ" data-k="${k}" aria-pressed="${c.occ===k}">${IC[o.icon]}<span>${o.label}</span></button>`).join('')}</div>`;
+ if(s===1)b=`<h2>Die Eckdaten</h2><div class="fgrid">
+  <label class="f span2">Titel<input id="c-title" data-c="title" value="${E(c.title)}" maxlength="80"></label>
+  <label class="f">Dein Name als Gastgeber<input id="c-host" data-c="host" value="${E(c.host)}" placeholder="z. B. Anna & Ben" maxlength="60"></label>
+  <label class="f">Ort<input id="c-loc" data-c="loc" value="${E(c.loc)}" placeholder="Adresse oder Location" maxlength="120"></label>
+  <label class="f">Datum<input id="c-date" type="date" data-c="date" value="${E(c.date)}"></label>
+  <label class="f">Uhrzeit<input id="c-time" type="time" data-c="time" value="${E(c.time)}"></label></div>`;
+ if(s===2)b=`<h2>Der Ton deiner Einladung</h2><div class="fgrid">
+  <label class="f span2">Einladungstext<textarea id="c-text" data-c="text" maxlength="800">${E(c.text)}</textarea></label>
+  <label class="f span2">Dresscode<input id="c-dress" data-c="dress" value="${E(c.dress)}" placeholder="optional" maxlength="80"></label>
+  <label class="tog span2"><input id="c-seed" type="checkbox" data-c="seed" ${c.seed?'checked':''}> Mitbringliste mit Vorschlägen starten</label></div>
+  <p class="mu small">Alles lässt sich später im Dashboard ändern – auch die Fragen bei der Anmeldung.</p>`;
+ return `<div class="wz-head"><span class="mu small">Schritt ${s+1} von 3</span><div class="prog"><i style="width:${(s+1)/3*100}%"></i></div></div><div class="wz-body">${b}</div>
+ <div class="row between">${s?'<button class="btn ghost" data-act="cw-back">Zurück</button>':'<span></span>'}${s<2?'<button class="btn gold" data-act="cw-next">Weiter</button>':'<button class="btn gold" data-act="cw-create">Event erstellen</button>'}</div>`}
+function successHTML(){const code=st.created,g=link(code),a=link(code,true);
+ return `<div class="succ"><h2>Deine Einladung ist bereit</h2><p class="mu">Event-Code <b class="code">${E(code)}</b></p>
+ <div class="lk"><span class="lk-l">Link für deine Gäste</span><div class="lk-row"><input id="s-g" readonly value="${E(g)}" aria-label="Gast-Link"><button class="btn gold sm" data-act="copy" data-t="${E(g)}">Kopieren</button></div>
+ <div class="row"><a class="btn sm ghost" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent('Du bist eingeladen! '+g)}">Per WhatsApp teilen</a><button class="btn sm ghost" data-act="qr" data-t="${E(g)}">QR-Code</button></div></div>
+ <div class="lk"><span class="lk-l">Dein Dashboard-Link</span><div class="lk-row"><input id="s-a" readonly value="${E(a)}" aria-label="Dashboard-Link"><button class="btn sm" data-act="copy" data-t="${E(a)}">Kopieren</button></div>
+ <p class="small mu">Gut aufbewahren. ${S.kind==='claude'?'Das Dashboard öffnet sich nur mit deinem Konto.':S.kind==='fb'?'Das Dashboard öffnet sich nur in diesem Browser auf diesem Gerät.':'Im Demo-Modus funktioniert das Dashboard nur auf diesem Gerät.'}</p></div>
+ <div class="row"><a class="btn ghost" href="#${E(code)}">Einladung ansehen</a><a class="btn gold" href="#${E(code)}-admin">Zum Dashboard</a></div>
+ <div><button class="linkbtn" data-act="cw-again">Weiteres Event anlegen</button></div></div>`}
+function updEnvPv(){const c=st.cw,t=$('.cr-env .ec-t'),d=$('.cr-env .ec-d'),m=$('.cr-env .seal i');if(t)t.textContent=c.title;if(d)d.textContent=fmtDate(c.date);if(m)m.textContent=(c.title.trim().charAt(0)||'E').toUpperCase()}
+async function createEvent(btn){const c=st.cw;btn.disabled=true;btn.textContent='Wird erstellt …';
+ try{let code;for(let i=0;i<6;i++){code=gen(6);if(!(await S.get('events/'+code)))break}
+  const ev=normEv({code,host:S.uid,occ:c.occ,title:c.title.trim()||OCC[c.occ].title,hostName:c.host.trim(),date:c.date,time:c.time,loc:c.loc.trim(),texts:{invite:c.text.trim(),dress:c.dress.trim()},created:Date.now()});
+  ev.questions=defQs(c.occ);ev.cats=CATS.slice();
+  await S.set('events/'+code,ev);
+  if(c.seed)for(const[t,cat,q,nd]of(SEEDS[c.occ]||SEEDS.def)){const id=gen(10);await S.set(`events/${code}/items/${id}`,{id,title:t,cat,qty:q||1,note:'',need:nd??1,takers:[],by:S.uid,created:Date.now()})}
+  const mine=(ls.get('evx:mine')||[]).filter(m=>m.code!==code);mine.unshift({code,title:ev.title,date:ev.date});ls.set('evx:mine',mine.slice(0,20));
+  st.created=code;$('#wiz').innerHTML=successHTML();FX.show(3200);buzz([20,40,20]);
+ }catch(e){console.warn(e);toast('Das hat nicht geklappt. Bitte noch einmal versuchen.');btn.disabled=false;btn.textContent='Event erstellen'}}
+
+/* ---------- guest view ---------- */
+function guestHTML(){const ev=st.ev,m=me();
+ if(!st.gstage)st.gstage=(m||ls.get('evx:seen:'+st.code))?'tabs':(ev.theme.anim&&!RM?'env':'invite');
+ if(st.gstage==='env')return `<main class="stage"><p class="st-from">${ev.hostName?'Post von '+E(ev.hostName):'Du hast Post'}</p>${envHTML(ev,false)}<p class="st-hint">Halte das Siegel gedrückt</p></main>`;
+ if(st.gstage==='invite')return `<main class="stage-wrap">${inviteCard('stage')}</main>`;
+ const T=[['invite','Einladung'],['me','Anmeldung'],['plan','Mitbringliste']];if(ev.settings.showGuestList)T.push(['guests','Gäste']);
+ if(!T.some(t=>t[0]===st.tab))st.tab='invite';
+ return `${topbar(ev.title,isHost()?`<a class="btn sm" href="#${E(st.code)}-admin">Dashboard</a>`:'')}
+ <div class="wrap">${S.mode==='local'?demoNote():''}<nav class="tabs" role="tablist"><span class="tab-ind" aria-hidden="true"></span>${T.map(([k,l])=>`<button role="tab" data-act="tab" data-k="${k}" aria-selected="${st.tab===k}">${l}</button>`).join('')}</nav></div>
+ <main class="wrap" id="gbody">${guestBody()}</main>`}
+function guestBody(){switch(st.tab){case'me':return meHTML();case'plan':return planHTML(false);case'guests':return guestListHTML();default:return `<div class="inv">${inviteCard('tab')}</div>`}}
+function inviteCard(mode){const ev=st.ev,t=ev.texts,m=mode==='tab'?me():null,o=OCC[ev.occ];let cta;
+ if(mode==='pv')cta=`<span class="btn gold">Jetzt anmelden</span>`;
+ else if(mode==='stage')cta=closed()?`<p class="small">Die Anmeldung ist geschlossen.</p><button class="linkbtn" data-act="skip-invite">Weiter</button>`:`<button class="btn gold" data-act="rsvp" data-s="yes">Ich bin dabei</button><button class="btn ghost-d" data-act="rsvp">Antworten</button><button class="linkbtn" data-act="skip-invite">Erst mal umsehen</button>`;
+ else if(m)cta=`<span class="badge b-${m.status}">${SL[m.status]}</span><button class="btn ghost-d sm" data-act="tab" data-k="me">Deine Anmeldung</button>`;
+ else cta=closed()?`<p class="small">Die Anmeldung ist geschlossen.</p>`:`<button class="btn gold" data-act="rsvp">Jetzt anmelden</button>`;
+ return `<article class="inv-card${mode==='pv'?' pv':''}"><p class="inv-k">${E(o.label)} · Einladung</p><div class="orn">✦</div><h1>${E(ev.title)}</h1>
+ <p class="inv-date">${E(fmtDate(ev.date))}${ev.time?' · '+E(ev.time)+' Uhr':''}</p>${ev.loc?`<p class="inv-loc">${E(ev.loc)}</p>`:''}
+ ${ev.theme.countdown?cdHTML(false):''}
+ ${t.invite?`<p class="inv-text">${E(t.invite)}</p>`:''}${t.dress?`<p class="inv-dress"><span>Dresscode</span>${E(t.dress)}</p>`:''}
+ ${ev.hostName?`<p class="inv-host">${E(ev.hostName)}</p>`:''}${ev.settings.deadline?`<p class="inv-dl">Bitte antworte bis ${E(fmtDate(ev.settings.deadline))}</p>`:''}
+ <div class="cta">${cta}</div></article>`}
+function openEnv(sl){const env=$('#env');if(!env||env.classList.contains('open'))return;buzz(35);if(sl){const r=sl.getBoundingClientRect();FX.shards(r.left+r.width/2,r.top+r.height/2)}env.classList.add('open');const h=$('.st-hint');if(h)h.style.opacity=0;
+ setTimeout(()=>env.classList.add('zoom'),1650);
+ setTimeout(()=>{st.gstage='invite';ls.set('evx:seen:'+st.code,1);render();FX.show(3800);buzz([15,30,15])},2200)}
+function meHTML(){const m=me(),ev=st.ev;
+ if(!m)return `<section class="card empty"><h2>Noch nicht angemeldet</h2><p class="mu">Sag ${E(ev.hostName||'dem Gastgeber')} kurz Bescheid, ob du kommst – das dauert keine Minute.</p>${closed()?'<p>Die Anmeldung ist geschlossen.</p>':'<button class="btn gold" data-act="rsvp">Jetzt anmelden</button>'}</section>`;
+ const rows=[['Name',m.name]];
+ if(m.status!=='no'){if(ev.settings.plusOnes)rows.push(['Begleitung',m.plus?`${m.plus} · ${m.plusNames.filter(Boolean).join(', ')||'ohne Namen'}`:'Keine']);ev.questions.filter(q=>q.on).forEach(q=>{const v=fmtA(q,m.answers[q.id]);if(v)rows.push([q.label,v])})}
+ const mine=st.items.filter(i=>hasT(i,m.id));
+ return `<section class="me-grid"><div class="card"><div class="row between"><h2>Deine Anmeldung</h2><span class="badge b-${m.status}">${SL[m.status]}</span></div>
+ <dl class="sum">${rows.map(([a,b])=>`<div><dt>${E(a)}</dt><dd>${E(b)}</dd></div>`).join('')}</dl>
+ <div class="row"><button class="btn gold" data-act="rsvp">Angaben bearbeiten</button></div><p class="small mu">Zuletzt geändert ${E(ago(m.updated||m.created))}</p></div>
+ <div class="card"><h3>Status schnell ändern</h3><div class="chips">${[['yes','Ich komme'],['maybe','Vielleicht'],['no','Ich kann nicht']].map(([s,l])=>`<button class="chip" data-act="qstatus" data-v="${s}" aria-pressed="${m.status===s}">${l}</button>`).join('')}</div>
+ <h3 class="mt">Du bringst mit</h3>${mine.length?`<ul class="plain">${mine.map(i=>`<li><span>${E(i.title)}${i.qty>1?' <span class="qty">×'+E(i.qty)+'</span>':''}</span><span class="mu small">${i.takers.find(t=>t.rid===m.id).done?'Erledigt':E(i.cat)}</span></li>`).join('')}</ul>`:`<p class="mu">Noch nichts eingetragen.</p>`}
+ <div><button class="btn ghost sm" data-act="tab" data-k="plan">Zur Mitbringliste</button></div></div></section>`}
+function guestListHTML(){const c=counts();const g=st.rsvps.filter(r=>r.status!=='no').sort((a,b)=>(a.status>b.status?-1:a.status<b.status?1:0)||a.name.localeCompare(b.name,'de'));
+ return `<section class="card"><div class="row between"><h2>Wer kommt</h2><span class="mu">${c.p} ${c.p===1?'Person':'Personen'} zugesagt</span></div><ul class="glist">${g.map(r=>`<li><span class="av">${E(r.name.charAt(0).toUpperCase())}</span><span>${E(r.name)}${r.plus&&r.status==='yes'?` <span class="mu">+${E(r.plus)}</span>`:''}</span><span class="badge b-${r.status}">${SL[r.status]}</span></li>`).join('')||'<li class="mu">Noch keine Zusagen.</li>'}</ul></section>`}
+
+/* ---------- stepper ---------- */
+function steps(){const ev=st.ev,d=st.draft,s=['name','status'];if(d.status&&d.status!=='no'){if(ev.settings.plusOnes)s.push('plus');ev.questions.filter(q=>q.on).forEach(q=>s.push('q:'+q.id))}s.push('sum');return s}
+function openSheet(preview){st.preview=!!preview;const m=preview?null:me();
+ st.draft=m?clone({name:m.name,status:m.status,plus:m.plus,plusNames:m.plusNames,answers:m.answers}):{name:'',status:st.preset||'',plus:0,plusNames:[],answers:{}};
+ st.step=0;st.dir='r';st.enter=true;renderSheet();st.enter=false;document.body.style.overflow='hidden'}
+function closeSheet(){sheet.innerHTML='';document.body.style.overflow='';clearTimeout(st.pickT)}
+function renderSheet(focus=true){const ss=steps();if(st.step>=ss.length)st.step=ss.length-1;const k=ss[st.step],n=ss.length;
+ sheet.innerHTML=`<div class="sheet${st.enter?' enter':''}" role="dialog" aria-modal="true" aria-label="Anmeldung"><div class="sh-top"><button class="icon" data-act="sh-close" aria-label="Schließen">✕</button><div class="prog"><i style="width:${(st.step+1)/n*100}%"></i></div><span class="mu small">${st.step+1}/${n}</span></div>
+ <div class="sh-body"><div class="step${st.dir?' in-'+st.dir:''}">${st.preview?'<p class="pvtag">Vorschau</p>':''}${stepHTML(k)}</div></div>
+ <div class="sh-nav">${st.step?'<button class="btn ghost" data-act="sh-back">Zurück</button>':'<span></span>'}${k==='sum'?`<button class="btn gold" data-act="sh-submit">${me()&&!st.preview?'Änderungen speichern':'Anmeldung abschicken'}</button>`:'<button class="btn gold" data-act="sh-next">Weiter</button>'}</div></div>`;
+ if(focus&&matchMedia('(hover:hover)').matches){const f=sheet.querySelector('.step input,.step textarea');if(f)f.focus()}}
+function stepHTML(k){const d=st.draft,ev=st.ev;
+ if(k==='name')return `<h2>Wie heißt du?</h2><p class="sub">So erscheinst du auf der Gästeliste.</p><input id="st-name" class="big" data-d="name" value="${E(d.name)}" autocomplete="name" placeholder="Vor- und Nachname" maxlength="60" enterkeyhint="next">`;
+ if(k==='status'){const m=me(),full=isFull()&&!(m&&m.status==='yes');const first=d.name.trim().split(' ')[0];
+  return `<h2>Bist du dabei${first?', '+E(first):''}?</h2><div class="opts">${[['yes','Ja, ich komme'],['maybe','Vielleicht'],['no','Leider nicht']].map(([v,l])=>`<button class="opt" data-act="pick" data-k="status" data-v="${v}" aria-pressed="${d.status===v}" ${v==='yes'&&full?'disabled':''}><span class="dot"></span>${l}</button>`).join('')}</div>${full?'<p class="sub">Die Gästeliste ist leider voll. Wähle „Vielleicht“, falls noch ein Platz frei wird.</p>':''}`}
+ if(k==='plus'){const mx=ev.settings.maxPlus||3;return `<h2>${E(ev.settings.plusLabel||'Bringst du jemanden mit?')}</h2><p class="sub">Höchstens ${mx} ${mx>1?'Begleitpersonen':'Begleitperson'}.</p><div class="avs" aria-hidden="true">${[d.name,...Array.from({length:d.plus},(_,i)=>d.plusNames[i]||'+')].map((n,i)=>`<span class="av${i?'':' me'}${i&&i===st.plusPop?' pop':''}">${E(String(n).trim().charAt(0).toUpperCase()||'+')}</span>`).join('')}</div><div class="counter"><button class="btn" data-act="plus" data-v="-1" aria-label="Weniger">−</button><b>${d.plus}</b><button class="btn" data-act="plus" data-v="1" aria-label="Mehr">+</button></div>${ev.settings.plusNames===false?'':Array.from({length:d.plus},(_,i)=>`<input id="st-pn${i}" data-pn="${i}" value="${E(d.plusNames[i]||'')}" placeholder="Name Begleitperson ${i+1}" maxlength="60">`).join('')}`}
+ if(k==='sum'){const rows=[['Name',d.name],['Zusage',SL[d.status]||'']];
+  if(d.status!=='no'){if(ev.settings.plusOnes)rows.push(['Begleitung',d.plus?`${d.plus} · ${d.plusNames.slice(0,d.plus).filter(Boolean).join(', ')||'ohne Namen'}`:'Keine']);ev.questions.filter(q=>q.on).forEach(q=>rows.push([q.label,fmtA(q,d.answers[q.id])||'–']))}
+  return `<h2>Alles richtig?</h2><dl class="sum">${rows.map(([a,b])=>`<div><dt>${E(a)}</dt><dd>${E(b)}</dd></div>`).join('')}</dl><p class="mu small">Du kannst deine Angaben später jederzeit ändern.</p>`}
+ const q=ev.questions.find(x=>'q:'+x.id===k),v=d.answers[q.id],qi=E(q.id),opts=q.options||[];
+ let h=`<h2>${E(q.label)}</h2>${q.required?'':'<p class="sub">Optional – du kannst das auch überspringen.</p>'}`;
+ switch(q.type){
+  case'yesno':h+=`<div class="opts">${[[true,'Ja'],[false,'Nein']].map(([b,l])=>`<button class="opt" data-act="pick" data-q="${qi}" data-v="${b}" aria-pressed="${v===b}"><span class="dot"></span>${l}</button>`).join('')}</div>`;break;
+  case'single':h+=`<div class="opts">${opts.map((o,i)=>`<button class="opt" data-act="pick" data-q="${qi}" data-i="${i}" aria-pressed="${v===o}"><span class="dot"></span>${E(o)}</button>`).join('')}</div>`;break;
+  case'multi':{const a=Array.isArray(v)?v:[];h+=`<div class="chips lg">${opts.map((o,i)=>`<button class="chip" data-act="multi" data-q="${qi}" data-i="${i}" aria-pressed="${a.includes(o)}">${E(o)}</button>`).join('')}</div><p class="mu small">Mehrere Antworten möglich.</p>`;break}
+  case'textarea':h+=`<textarea id="st-q" data-q="${qi}" maxlength="800">${E(v||'')}</textarea>`;break;
+  case'number':h+=`<input id="st-q" type="number" inputmode="numeric" class="big" data-q="${qi}" value="${E(v??'')}">`;break;
+  case'date':h+=`<input id="st-q" type="date" class="big" data-q="${qi}" value="${E(v||'')}">`;break;
+  case'time':h+=`<input id="st-q" type="time" class="big" data-q="${qi}" value="${E(v||'')}">`;break;
+  default:h+=`<input id="st-q" class="big" data-q="${qi}" value="${E(v||'')}" maxlength="200" enterkeyhint="next">`}
+ return h}
+function validStep(k){const d=st.draft;if(k==='name'&&!d.name.trim())return'Bitte gib deinen Namen ein.';if(k==='status'&&!d.status)return'Bitte wähle eine Antwort.';
+ if(k.startsWith('q:')){const q=st.ev.questions.find(x=>'q:'+x.id===k),v=d.answers[q.id];if(q.required&&(v==null||v===''||(Array.isArray(v)&&!v.length)))return'Diese Frage ist ein Pflichtfeld.'}return''}
+function next(){const ss=steps(),k=ss[st.step],err=validStep(k);if(err){toast(err);buzz(40);return}if(st.step<ss.length-1){st.step++;st.dir='r';renderSheet()}}
+async function submit(btn){if(st.preview){closeSheet();toast('Vorschau – es wurde nichts gespeichert');return}
+ const d=st.draft,m=me(),id=m?m.id:gen(10),no=d.status==='no';
+ if(d.status==='yes'&&isFull()&&!(m&&m.status==='yes'))return toast('Die Gästeliste ist leider voll.');
+ const r={id,uid:S.uid,name:d.name.trim(),status:d.status,plus:no?0:(+d.plus||0),plusNames:no?[]:d.plusNames.slice(0,d.plus).map(s=>String(s||'').trim()),answers:no?{}:d.answers,created:m?m.created||Date.now():Date.now(),updated:Date.now()};
+ btn.disabled=true;btn.textContent='Wird gesendet …';st.myWrite=Date.now();
+ try{await S.set(`events/${st.code}/rsvps/${id}`,r);ls.set('evx:me:'+st.code,id);ls.set('evx:seen:'+st.code,1);
+  const i=st.rsvps.findIndex(x=>x.id===id);if(i>=0)st.rsvps[i]=normR(r);else st.rsvps.push(normR(r));doneSheet(r)}
+ catch(e){console.warn(e);btn.disabled=false;btn.textContent='Erneut versuchen';toast('Speichern hat nicht geklappt.'+(S.kind==='claude'?' Bitte den Gastgeber, dich zum Mitwirken einzuladen.':S.kind==='fb'?' Bitte prüfe deine Internetverbindung.':''))}}
+function doneSheet(r){const t=st.ev.texts,yes=r.status!=='no';
+ sheet.innerHTML=`<div class="sheet done"><div class="sh-body"><div class="step in-r">${r.status==='yes'?'<div class="stamp">Zugesagt</div>':'<div class="orn">✦</div>'}<h2>${yes?'Danke, '+E(r.name.split(' ')[0])+'!':'Danke für deine Antwort'}</h2><p class="lead">${E(yes?t.thanks:t.decline)}</p><div class="row center">${yes?'<button class="btn gold" data-act="done-go" data-k="plan">Zur Mitbringliste</button>':''}<button class="btn ghost" data-act="done-go" data-k="me">Meine Anmeldung</button></div></div></div></div>`;
+ if(r.status==='yes'){FX.show(4000);buzz([20,40,20])}}
+
+/* ---------- planning ---------- */
+function myWho(){const m=me(),h={rid:'host',name:st.ev.hostName||'Gastgeber'};if(st.view==='admin')return h;if(m&&m.status!=='no')return{rid:m.id,name:m.name};if(isHost())return h;return null}
+function people(){const p=st.rsvps.filter(r=>r.status!=='no').map(r=>({rid:r.id,name:r.name}));p.unshift({rid:'host',name:st.ev.hostName||'Gastgeber'});return p}
+function planHTML(host){const ev=st.ev,f=st.pf,w=myWho(),canAdd=host||ev.settings.guestItems;
+ return `<section class="plan">${!w&&!host?`<p class="note">Melde dich an, um etwas zu übernehmen. <button class="linkbtn" data-act="rsvp">Jetzt anmelden</button></p>`:''}
+ <div class="ptools card"><div class="row"><input type="search" id="pq" placeholder="Suchen …" value="${E(f.q)}" aria-label="Mitbringliste durchsuchen"><select id="pst" aria-label="Nach Status filtern">${[['all','Alle'],['open','Gesucht'],['taken','Komplett'],['done','Erledigt']].map(([v,l])=>`<option value="${v}" ${f.status===v?'selected':''}>${l}</option>`).join('')}</select>${w?`<label class="tog"><input type="checkbox" id="pmine" ${f.mine?'checked':''}> Nur meine</label>`:''}</div>
+ <div class="chips scrollx" id="pcats">${catChips()}</div></div>
+ <div id="plist">${planList()}</div>${canAdd?addFormHTML(host):''}</section>`}
+function catChips(){const f=st.pf;return['all',...st.ev.cats].map(c=>`<button class="chip" data-act="pcat" data-k="${E(c)}" aria-pressed="${f.cat===c}">${c==='all'?'Alle':E(c)}<span class="cnt">${c==='all'?st.items.length:st.items.filter(i=>i.cat===c).length}</span></button>`).join('')}
+const filled=i=>i.need===0?i.takers.length>0:i.takers.length>=i.need;
+const stat=i=>i.need===0||i.takers.length<i.need?'open':i.takers.every(t=>t.done)?'done':'taken';
+const hasT=(i,rid)=>i.takers.some(t=>t.rid===rid);
+const needTxt=i=>{const n=i.takers.length;if(i.need===0)return n?`Immer gesucht · ${n} dabei`:'Immer gesucht';if(n>=i.need)return i.need>1?`Komplett · ${i.need} Personen`:'Vergeben';return i.need>1?`Noch ${i.need-n} von ${i.need} gesucht`:'Gesucht'};
+function planList(){const f=st.pf,w=myWho(),q=f.q.trim().toLowerCase(),cats=st.ev.cats;
+ const L=st.items.filter(i=>(f.cat==='all'||i.cat===f.cat)&&(f.status==='all'||stat(i)===f.status)&&(!f.mine||(w&&hasT(i,w.rid)))&&(!q||(i.title+' '+i.takers.map(t=>t.name).join(' ')+' '+i.cat+' '+i.note).toLowerCase().includes(q)));
+ const ord={open:0,taken:1,done:2};L.sort((a,b)=>(ord[stat(a)]-ord[stat(b)])||(cats.indexOf(a.cat)-cats.indexOf(b.cat))||a.title.localeCompare(b.title,'de'));
+ const tot=st.items.length,cov=st.items.filter(filled).length;st.pstat=Object.fromEntries(st.items.map(i=>[i.id,stat(i)]));
+ const P={};for(const[k,c]of[['v','Vorspeise'],['h','Hauptgang'],['d','Dessert']]){const a=st.items.filter(i=>i.cat===c);if(a.length)P[k]={t:a.length,k:a.filter(filled).length}}const plate=Object.keys(P).length?`<div class="plate">${plateSVG(P)}</div>`:'';
+ return `<div class="pprog card"><div class="row between"><b>${cov} von ${tot} versorgt</b><span class="mu small">${tot-cov} noch gesucht</span></div><div class="bar lg"><i style="width:${tot?cov/tot*100:0}%;background:var(--acc)"></i></div>
+ ${plate?`<div class="pgrid">${plate}`:''}<div class="cbars">${cats.map(c=>{const a=st.items.filter(i=>i.cat===c);if(!a.length)return'';const k=a.filter(filled).length;return `<div class="cb"><span>${E(c)}</span><div class="bar"><i style="width:${k/a.length*100}%;background:var(--acc)"></i></div><span class="mu small">${k}/${a.length}</span></div>`}).join('')}</div>${plate?'</div>':''}</div>
+ <div class="items mt">${L.map(itemHTML).join('')||`<p class="empty mu">${tot?'Keine Einträge für diesen Filter.':'Die Liste ist noch leer – trag unten das Erste ein.'}</p>`}</div>`}
+function itemHTML(i){const w=myWho(),host=st.view==='admin',my=w?i.takers.find(t=>t.rid===w.rid):null,id=E(i.id),s=stat(i),n=i.takers.length,canJoin=w&&!my&&(i.need===0||n<i.need);let a='';
+ if(canJoin)a+=`<button class="btn sm gold" data-act="take" data-id="${id}">${n?'Mach ich mit':'Übernehme ich'}</button>`;
+ if(my)a+=`<button class="btn sm ${my.done?'':'ghost'}" data-act="done" data-id="${id}">${my.done?'Erledigt ✓':'Erledigt?'}</button><button class="btn sm ghost" data-act="release" data-id="${id}">Abgeben</button>`;
+ if(host){const o=people().filter(p=>!hasT(i,p.rid));if(o.length&&(i.need===0||n<i.need))a+=`<select class="assign" data-assign="${id}" aria-label="Person zuweisen für ${E(i.title)}"><option value="">+ Person</option>${o.map(p=>`<option value="${E(p.rid)}">${E(p.name)}</option>`).join('')}</select>`}
+ if(host||i.by===S.uid)a+=`<button class="icon" data-act="iedit" data-id="${id}" aria-label="${E(i.title)} bearbeiten">✎</button>`;
+ const jt=st.jt&&st.jt.id===i.id;const pips=i.need>1&&i.need<=12?`<span class="pips" aria-hidden="true">${Array.from({length:i.need},(_,k)=>`<i${k<n?` class="on${jt&&k===n-1?' pop':''}"`:''}></i>`).join('')}</span>`:'';
+ const tks=i.takers.map(t=>`<span class="tk${t.done?' dn':''}${jt&&t.rid===st.jt.rid?' pop':''}" data-rid="${E(t.rid)}">${w&&t.rid===w.rid?'Du':E(t.name)}${t.done?' ✓':''}${host?`<button class="x" data-act="untake" data-id="${id}" data-r="${E(t.rid)}" aria-label="${E(t.name)} austragen">✕</button>`:''}</span>`).join('');
+ return `<div class="item s-${s}${i.need===0?' inf':''}" data-iid="${id}"><div><div class="it-t">${E(i.title)}${i.qty>1?` <span class="qty">×${E(i.qty)}</span>`:''}</div><div class="it-m"><span class="tag">${E(i.cat)}</span><span class="${s==='open'?'need':'mu'}">${needTxt(i)}</span>${pips}${i.note?`<span class="mu">${E(i.note)}</span>`:''}</div>${n?`<div class="tks">${tks}</div>`:''}</div><div class="it-act">${a}</div></div>`}
+const needFields=(need,pre)=>`<label class="f">Benötigte Personen<input id="${pre}-need" name="need" type="number" min="1" max="50" value="${E(need||1)}" inputmode="numeric" ${need===0?'disabled':''}></label><label class="tog"><input type="checkbox" id="${pre}-inf" name="inf" ${need===0?'checked':''}> Immer als gesucht zeigen, ohne feste Anzahl</label>`;
+function addFormHTML(host){const w=myWho();return `<form class="card addf" id="addf"><h3>Etwas hinzufügen</h3><div class="fgrid">
+ <label class="f span2">Was?<input id="a-t" maxlength="80" placeholder="z. B. Kartoffelsalat, Gläser, Aufbau" autocomplete="off"></label><p id="a-dup" class="dup span2" hidden></p>
+ <label class="f">Kategorie<select id="a-c">${st.ev.cats.map(c=>`<option ${st.pf.cat===c?'selected':''}>${E(c)}</option>`).join('')}</select></label>
+ <label class="f">Menge<input id="a-q" type="number" min="1" max="99" value="1" inputmode="numeric"></label>
+ ${needFields(1,'a')}
+ <label class="f span2">Notiz<input id="a-n" maxlength="120" placeholder="optional, z. B. vegan"></label>
+ ${w?`<label class="tog span2"><input type="checkbox" id="a-me" ${host?'':'checked'}> Ich mache selbst mit</label>`:''}</div>
+ <div><button class="btn gold" type="submit">Hinzufügen</button></div></form>`}
+function itemModal(i){st.editI=i.id;modal(`<h3>Eintrag bearbeiten</h3><form id="iform" class="fgrid mt">
+ <label class="f span2">Was?<input name="title" value="${E(i.title)}" maxlength="80"></label>
+ <label class="f">Kategorie<select name="cat">${[...new Set([...st.ev.cats,i.cat])].map(c=>`<option ${c===i.cat?'selected':''}>${E(c)}</option>`).join('')}</select></label>
+ <label class="f">Menge<input name="qty" type="number" min="1" max="99" value="${E(i.qty)}"></label>
+ ${needFields(i.need,'i')}
+ <label class="f span2">Notiz<input name="note" value="${E(i.note)}" maxlength="120"></label></form>
+ <p class="mu small mt">${i.takers.length?'Dabei: '+E(i.takers.map(t=>t.name).join(', ')):'Noch niemand eingetragen.'}</p>
+ <div class="row between mt"><button class="btn danger sm" data-act="idel" data-id="${E(i.id)}">Löschen</button><div class="row"><button class="btn ghost" data-act="mclose">Abbrechen</button><button class="btn gold" data-act="isave">Speichern</button></div></div>`)}
+const readNeed=(inf,v)=>inf?0:Math.max(1,Math.min(50,+v||1));
+function dupCheck(v){const el=$('#a-dup');if(!el)return;const n=norm(v);if(n.length<3){el.hidden=true;return}const hits=st.items.filter(i=>{const m=norm(i.title);return m.length>2&&(m.includes(n)||n.includes(m))});if(!hits.length){el.hidden=true;return}el.hidden=false;el.textContent='Schon auf der Liste: '+hits.slice(0,3).map(i=>i.title+(i.takers.length?' ('+i.takers.map(t=>t.name).join(', ')+')':'')).join(', ')}
+function refreshPlan(){const pl=$('#plist');if(pl){const prev={...(st.pstat||{})};flip('.item[data-iid]','iid',()=>{pl.innerHTML=planList()});if(!RM)for(const[id,sv]of Object.entries(st.pstat||{}))if(prev[id]&&prev[id]!==sv&&sv!=='open'){const el=pl.querySelector(`.item[data-iid="${CSS.escape(id)}"]`);if(el){el.classList.add('shine');if(sv==='done'||prev[id]==='open')FX.pop(el)}}}const pc=$('#pcats');if(pc)pc.innerHTML=catChips()}
+function upsertItem(it){const k=st.items.findIndex(x=>x.id===it.id);if(k>=0)st.items[k]=normI(it);else st.items.push(normI(it))}
+/* fn gets a copy and returns the new item (or null). Applied locally first, then again on the freshest stored copy so two people can join at once. */
+async function updItem(id,fn){st.myWrite=Date.now();const cur=st.items.find(x=>x.id===id);if(!cur)return;const opt=fn(clone(cur));if(!opt)return;upsertItem(opt);refreshPlan();
+ let base=cur;try{const f=await S.get(`events/${st.code}/items/${id}`);if(f)base=normI({...f,id})}catch{}
+ const n=fn(clone(base));if(!n){refreshPlan();return}try{await S.set(`events/${st.code}/items/${id}`,n);upsertItem(n);refreshPlan()}catch(e){console.warn(e);toast('Speichern fehlgeschlagen')}}
+const addTaker=(p)=>i=>{if(hasT(i,p.rid))return i;if(i.need>0&&i.takers.length>=i.need)return null;i.takers.push({rid:p.rid,name:p.name,at:Date.now(),done:false});return i};
+const dropTaker=rid=>i=>{i.takers=i.takers.filter(t=>t.rid!==rid);return i};
+async function addItem(){st.myWrite=Date.now();const t=$('#a-t').value.trim();if(!t)return toast('Was soll auf die Liste?');const w=myWho(),self=!!($('#a-me')&&$('#a-me').checked&&w),id=gen(10);
+ const it={id,title:t,cat:$('#a-c').value,qty:Math.max(1,Math.min(99,+$('#a-q').value||1)),need:readNeed($('#a-inf').checked,$('#a-need').value),note:$('#a-n').value.trim(),takers:self?[{rid:w.rid,name:w.name,at:Date.now(),done:false}]:[],by:S.uid,created:Date.now()};
+ try{await S.set(`events/${st.code}/items/${id}`,it);upsertItem(it);$('#addf').reset();$('#a-need').disabled=false;if(st.view==='admin'&&$('#a-me'))$('#a-me').checked=false;$('#a-dup').hidden=true;refreshPlan();toast(self?'Eingetragen – danke!':'Hinzugefügt');buzz()}catch(e){console.warn(e);toast('Speichern fehlgeschlagen')}}
+
+function plateSVG(P){const por=(k,body)=>{const p=P[k];if(!p)return'';const f=p.k/p.t;return `<g class="por" style="transform:scale(${(.5+.5*f).toFixed(3)});opacity:${(.4+.6*f).toFixed(2)}">${body}</g>`};
+ const lab=(k,x,y,a,n)=>{const p=P[k];return p?`<text class="plab" x="${x}" y="${y}" text-anchor="${a}">${n} <tspan style="fill:var(--acc)">${p.k}/${p.t}</tspan></text>`:''};
+ const desc=Object.entries(P).map(([k,p])=>({v:'Vorspeise',h:'Hauptgang',d:'Dessert'})[k]+' '+p.k+' von '+p.t).join(', ');
+ return `<svg viewBox="0 0 300 312" role="img" aria-label="Buffet-Teller: ${desc}"><defs><radialGradient id="plR" cx="42%" cy="36%"><stop offset="0" stop-color="#fdfaf2"/><stop offset=".75" stop-color="#ebe2d0"/><stop offset="1" stop-color="#c9b994"/></radialGradient><radialGradient id="plI" cx="46%" cy="40%"><stop offset="0" stop-color="#fffdf8"/><stop offset="1" stop-color="#eee4d1"/></radialGradient></defs>
+ <ellipse cx="156" cy="168" rx="108" ry="104" fill="#000" opacity=".35"/>
+ <circle cx="150" cy="160" r="108" fill="url(#plR)"/><circle cx="150" cy="160" r="106" fill="none" stroke="#c2a065" stroke-width="2"/><circle cx="150" cy="160" r="78" fill="url(#plI)" stroke="#d9ccb3"/><path d="M78 118a86 86 0 0 1 60-44" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" opacity=".7"/>
+ ${por('v','<ellipse cx="112" cy="140" rx="24" ry="13" fill="#6e9a4e" transform="rotate(-25 112 140)"/><ellipse cx="102" cy="128" rx="18" ry="10" fill="#8cbb63" transform="rotate(30 102 128)"/><ellipse cx="124" cy="126" rx="16" ry="9" fill="#5d8a40" transform="rotate(-60 124 126)"/><circle cx="118" cy="146" r="7" fill="#d4533e"/><circle cx="100" cy="142" r="5.5" fill="#e0664d"/><circle cx="120" cy="146" r="2" fill="#fff" opacity=".6"/>')}
+ ${por('d','<path d="M168 148h44v-14c0-12-10-20-22-20s-22 8-22 20z" fill="#e9a6b0"/><rect x="168" y="146" width="44" height="8" rx="3" fill="#c97f8c"/><path d="M174 124c4-8 28-8 32 0" stroke="#fff4e8" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="190" cy="112" r="6" fill="#b4304a"/><circle cx="188" cy="110" r="1.8" fill="#fff" opacity=".7"/>')}
+ ${por('h','<ellipse cx="152" cy="196" rx="34" ry="20" fill="#8a5631"/><ellipse cx="148" cy="191" rx="26" ry="12" fill="#a46a3d"/><path d="M130 186l34 12M136 180l32 12" stroke="#5e3920" stroke-width="3" stroke-linecap="round"/><circle cx="186" cy="206" r="9" fill="#e2b45a"/><circle cx="178" cy="214" r="7" fill="#d9a64a"/><circle cx="184" cy="203" r="2.5" fill="#fff3c4" opacity=".7"/>')}
+ ${lab('v',8,24,'start','Vorspeise')}${lab('d',292,24,'end','Dessert')}${lab('h',150,306,'middle','Hauptgang')}</svg>`}
+function flip(sel,key,fn){const before=new Map();document.querySelectorAll(sel).forEach(el=>before.set(el.dataset[key],el.getBoundingClientRect()));fn();if(RM)return;document.querySelectorAll(sel).forEach(el=>{const b=before.get(el.dataset[key]);if(!b)return;const a=el.getBoundingClientRect(),dx=b.left-a.left,dy=b.top-a.top;if(Math.abs(dx)<1&&Math.abs(dy)<1)return;el.animate([{transform:`translate(${dx}px,${dy}px)`},{transform:'none'}],{duration:480,easing:'cubic-bezier(.2,.8,.2,1)'})})}
+function fly(r,el,text){if(RM||!el||!r)return;const tr=el.getBoundingClientRect(),f=document.createElement('span');f.className='fly';f.textContent=text;f.style.left=(r.left+r.width/2)+'px';f.style.top=(r.top+r.height/2)+'px';document.body.appendChild(f);const dx=tr.left+tr.width/2-(r.left+r.width/2),dy=tr.top+tr.height/2-(r.top+r.height/2);
+ f.animate([{transform:'translate(-50%,-50%) scale(1)'},{transform:`translate(calc(-50% + ${dx*.5}px),calc(-50% + ${dy*.5-40}px)) scale(1.1)`,offset:.5},{transform:`translate(calc(-50% + ${dx}px),calc(-50% + ${dy}px)) scale(.85)`,opacity:.6}],{duration:600,easing:'cubic-bezier(.5,0,.3,1)'}).onfinish=()=>f.remove()}
+function countUp(){if(RM)return;document.querySelectorAll('[data-to]').forEach(el=>{const to=+el.dataset.to,suf=el.dataset.suf||'';if(!to)return;const t0=performance.now(),f=t=>{const p=Math.min(1,(t-t0)/900),e=1-Math.pow(1-p,3);el.textContent=Math.round(to*e)+suf;if(p<1)requestAnimationFrame(f)};el.textContent='0'+suf;requestAnimationFrame(f)})}
+function positionInd(anim){const nav=$('.tabs'),ind=nav&&nav.querySelector('.tab-ind'),b=nav&&nav.querySelector('[aria-selected=true]');if(!ind||!b)return;const l=b.offsetLeft,w=b.offsetWidth,p=st.indPrev;
+ if(anim&&p&&!RM){ind.style.transition='none';ind.style.transform=`translateX(${p.l}px)`;ind.style.width=p.w+'px';void ind.offsetWidth;ind.style.transition=''}else{ind.style.transition='none';ind.style.transform=`translateX(${l}px)`;ind.style.width=w+'px';void ind.offsetWidth;ind.style.transition=''}
+ ind.style.transform=`translateX(${l}px)`;ind.style.width=w+'px';nav.classList.add('ready');st.indPrev={l,w};if(nav.scrollWidth>nav.clientWidth)nav.scrollTo({left:l-nav.clientWidth/2+w/2,behavior:RM?'auto':'smooth'})}
+let liveT;function live(msg){const el=$('#live');if(!el)return;el.textContent=msg;el.classList.add('on');buzz([10,30,10]);if(!RM){FX.burst(innerWidth/2,30,40,2.4);FX.start()}clearTimeout(liveT);liveT=setTimeout(()=>el.classList.remove('on'),3400)}
+function liveDiff(kind,oldL,newL){if(!(st.view==='admin'||isHost())||Date.now()-(st.myWrite||0)<4000)return;const om=new Map(oldL.map(x=>[x.id,x]));
+ if(kind==='r'){for(const r of newL){const o=om.get(r.id);if(!o||o.status!==r.status)return live(`${r.name} ${r.status==='yes'?'hat zugesagt':r.status==='maybe'?'kommt vielleicht':'hat abgesagt'}`)}}
+ else for(const i of newL){const o=om.get(i.id);for(const t of i.takers)if(!o||!o.takers.some(x=>x.rid===t.rid))return live(`${t.name} bringt ${i.title}`)}}
+/* ---------- dashboard ---------- */
+function adminHTML(){const ev=st.ev;
+ if(!isHost())return `${topbar(ev.title,'','Dashboard')}<main class="wrap"><section class="card empty mt"><h2>Kein Zugriff</h2><p class="mu">Das Dashboard öffnet sich nur für ${S.kind==='claude'?'das Konto':'das Gerät'}, mit dem dieses Event angelegt wurde.</p><a class="btn gold" href="#${E(st.code)}">Zur Einladung</a></section></main>`;
+ const T=[['over','Übersicht'],['guests','Gäste'],['questions','Fragen'],['texts','Texte & Design'],['plan','Planung'],['settings','Einstellungen']];
+ return `${topbar(ev.title,`<span id="saved" class="mu small" aria-live="polite"></span><a class="btn sm ghost" href="#${E(st.code)}">Gastansicht</a>`,'Dashboard')}
+ <div class="wrap">${S.mode==='local'?demoNote():''}<nav class="tabs" role="tablist"><span class="tab-ind" aria-hidden="true"></span>${T.map(([k,l])=>`<button role="tab" data-act="atab" data-k="${k}" aria-selected="${st.atab===k}">${l}</button>`).join('')}</nav></div>
+ <main class="wrap" id="abody">${adminBody()}</main>`}
+function adminBody(){switch(st.atab){case'guests':return guestsAdminHTML();case'questions':return questionsHTML();case'texts':return textsHTML();case'plan':return catsHTML()+planHTML(true);case'settings':return settingsHTML();default:return overHTML()}}
+function activity(){const a=[];for(const r of st.rsvps)a.push({t:r.updated||r.created,txt:`${r.name} ${r.status==='yes'?'hat zugesagt':r.status==='maybe'?'kommt vielleicht':'hat abgesagt'}${r.plus&&r.status!=='no'?' (+'+r.plus+')':''}`});for(const i of st.items)for(const t of i.takers)if(t.at)a.push({t:t.at,txt:`${t.name} ${t.done?'hat erledigt':i.takers.length>1?'macht mit':'übernimmt'}: ${i.title}`});return a.filter(x=>x.t).sort((x,y)=>y.t-x.t)}
+function overHTML(){const ev=st.ev,c=counts(),tot=st.items.length,cov=st.items.filter(filled).length,all=c.y+c.m+c.n,g=link(st.code),a=link(st.code,true),feed=activity().slice(0,12),open=st.items.filter(i=>stat(i)==='open').slice(0,6);
+ return `<section class="ov-hero"><div><p class="mu">${E(fmtDate(ev.date))}${ev.time?' · '+E(ev.time)+' Uhr':''}${ev.loc?' · '+E(ev.loc):''}</p><h1>${E(ev.title)}</h1>${cdHTML(true)}</div>
+ <div class="card lk"><span class="lk-l">Link für deine Gäste · Code ${E(st.code)}</span><div class="lk-row"><input id="o-g" readonly value="${E(g)}" aria-label="Gast-Link"><button class="btn gold sm" data-act="copy" data-t="${E(g)}">Kopieren</button></div>
+ <div class="row"><a class="btn sm ghost" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent('Du bist eingeladen: '+ev.title+' – '+g)}">WhatsApp</a><button class="btn sm ghost" data-act="qr" data-t="${E(g)}">QR-Code</button><button class="btn sm ghost" data-act="copy" data-t="${E(a)}">Dashboard-Link kopieren</button></div></div></section>
+ <section class="stats">${[['Zusagen',c.y,''],['Personen',c.p,ev.settings.maxGuests?'von '+ev.settings.maxGuests:'mit Begleitung'],['Vielleicht',c.m,''],['Absagen',c.n,''],['Mitbringliste',`${cov}/${tot}`,'versorgt']].map(([l,v,s])=>`<div class="stat"><b data-to="${parseInt(v)||0}" data-suf="${typeof v==='string'?E(v.slice(String(parseInt(v)).length)):''}">${E(v)}</b><span>${l}${s?' · '+E(s):''}</span></div>`).join('')}</section>
+ <section class="grid2"><div class="card"><h3>Rückmeldungen</h3>${all?`<div class="bar lg">${[['yes',c.y],['may',c.m],['no',c.n]].map(([k,v])=>`<i style="width:${v/all*100}%;background:var(--${k})"></i>`).join('')}</div><div class="legend"><span style="color:var(--yes)">${c.y} zugesagt</span><span style="color:var(--may)">${c.m} vielleicht</span><span style="color:var(--no)">${c.n} abgesagt</span></div>`:'<p class="mu">Noch keine Rückmeldungen. Teile den Link, um loszulegen.</p>'}
+ ${ev.settings.deadline?`<p class="small mu">Anmeldeschluss: ${E(fmtDate(ev.settings.deadline))}</p>`:''}
+ <h3 class="mt">Noch offen</h3>${open.length?`<ul class="plain">${open.map(i=>`<li><span>${E(i.title)}${i.qty>1?' ×'+E(i.qty):''}</span><span class="need small">${needTxt(i)}</span></li>`).join('')}</ul>`:'<p class="mu">Alles versorgt.</p>'}<div><button class="btn sm ghost" data-act="atab" data-k="plan">Zur Planung</button></div></div>
+ <div class="card"><h3>Aktivität</h3><ul class="feed">${feed.map(f=>`<li><span>${E(f.txt)}</span><span class="mu small">${E(ago(f.t))}</span></li>`).join('')||'<li class="mu">Noch ruhig hier.</li>'}</ul></div></section>`}
+function guestsAdminHTML(){const f=st.gf;return `<section class="card"><div class="row between"><h2>Gäste</h2><div class="row"><button class="btn sm ghost" data-act="csv">CSV kopieren</button><button class="btn sm" data-act="gadd">Gast eintragen</button></div></div>
+ <div class="row mt"><input type="search" id="gq" placeholder="Name suchen …" value="${E(f.q)}" aria-label="Gäste durchsuchen" style="flex:1 1 200px;width:auto"><div class="chips">${[['all','Alle'],['yes','Zugesagt'],['maybe','Vielleicht'],['no','Abgesagt']].map(([v,l])=>`<button class="chip" data-act="gst" data-k="${v}" aria-pressed="${f.status===v}">${l}</button>`).join('')}</div></div>
+ <div id="glist" class="mt">${gTable()}</div></section><h2 class="mt2">Auswertung</h2><div class="grid2" id="gana">${analysis()}</div>`}
+function gTable(){const f=st.gf,q=f.q.trim().toLowerCase(),qs=st.ev.questions.filter(x=>x.on);
+ const L=st.rsvps.filter(r=>(f.status==='all'||r.status===f.status)&&(!q||r.name.toLowerCase().includes(q))).sort((a,b)=>(b.updated||0)-(a.updated||0));
+ if(!L.length)return `<p class="mu empty">${st.rsvps.length?'Keine Gäste für diesen Filter.':'Noch keine Anmeldungen.'}</p>`;
+ return `<table class="stack"><thead><tr><th>Name</th><th>Status</th><th>Pers.</th><th>Angaben</th><th>Geändert</th></tr></thead><tbody>${L.map(r=>`<tr class="click" data-act="gedit" data-id="${E(r.id)}" tabindex="0"><td><b>${E(r.name)}</b>${r.plusNames.filter(Boolean).length?`<br><span class="mu small">mit ${E(r.plusNames.filter(Boolean).join(', '))}</span>`:''}</td><td><span class="badge b-${r.status}">${SL[r.status]}</span></td><td>${r.status==='no'?'–':1+r.plus}</td><td class="small">${E(qs.map(x=>fmtA(x,r.answers[x.id])).filter(Boolean).join(' · '))}</td><td class="small mu">${E(ago(r.updated||r.created))}</td></tr>`).join('')}</tbody></table>`}
+function analysis(){const yes=st.rsvps.filter(r=>r.status!=='no'),qs=st.ev.questions.filter(q=>q.on);
+ if(!yes.length)return '<p class="mu">Sobald Zusagen da sind, siehst du hier die Antworten gebündelt – zum Beispiel alle Allergien auf einen Blick.</p>';
+ return qs.map(q=>{const vals=yes.map(r=>({n:r.name,v:r.answers[q.id]})).filter(x=>x.v!=null&&x.v!==''&&!(Array.isArray(x.v)&&!x.v.length));let body;
+  if(['yesno','single','multi'].includes(q.type)){const opts=q.type==='yesno'?['Ja','Nein']:(q.options||[]);const cnt=opts.map(o=>({o,c:vals.filter(x=>q.type==='yesno'?x.v===(o==='Ja'):q.type==='multi'?(Array.isArray(x.v)&&x.v.includes(o)):x.v===o).length}));const mx=Math.max(1,...cnt.map(x=>x.c));
+   body=`<div class="hb">${cnt.map(x=>`<div class="hbr"><span>${E(x.o)}</span><div class="bar"><i style="width:${x.c/mx*100}%;background:var(--acc)"></i></div><b>${x.c}</b></div>`).join('')}</div>`}
+  else if(q.type==='number'){body=`<p class="big-n">${vals.reduce((a,x)=>a+(+x.v||0),0)}</p><p class="mu small">Summe aller Antworten</p>`}
+  else{const L=vals.slice();if(q.type==='time'||q.type==='date')L.sort((a,b)=>String(a.v).localeCompare(String(b.v)));body=L.length?`<ul class="ans">${L.map(x=>`<li><b>${E(x.n)}</b><span>${E(fmtA(q,x.v))}</span></li>`).join('')}</ul>`:'<p class="mu small">Noch keine Antworten.</p>'}
+  return `<div class="card"><h3>${E(q.label)}</h3><p class="mu small">${vals.length} von ${yes.length} beantwortet</p>${body}</div>`}).join('')}
+function qField(q,v){const n='q_'+E(q.id),lab=E(q.label)+(q.on?'':' (ausgeblendet)');
+ switch(q.type){
+  case'yesno':return `<label class="f">${lab}<select name="${n}"><option value="">–</option><option value="true" ${v===true?'selected':''}>Ja</option><option value="false" ${v===false?'selected':''}>Nein</option></select></label>`;
+  case'single':return `<label class="f">${lab}<select name="${n}"><option value="">–</option>${(q.options||[]).map(o=>`<option ${v===o?'selected':''}>${E(o)}</option>`).join('')}</select></label>`;
+  case'multi':{const a=Array.isArray(v)?v:[];return `<fieldset class="span2"><legend>${lab}</legend>${(q.options||[]).map(o=>`<label class="ck"><input type="checkbox" name="${n}" value="${E(o)}" ${a.includes(o)?'checked':''}>${E(o)}</label>`).join('')}</fieldset>`}
+  case'textarea':return `<label class="f span2">${lab}<textarea name="${n}">${E(v||'')}</textarea></label>`;
+  default:return `<label class="f">${lab}<input name="${n}" type="${q.type==='number'?'number':q.type==='date'?'date':q.type==='time'?'time':'text'}" value="${E(v??'')}"></label>`}}
+function guestModal(r){const isNew=!r;r=r||{id:gen(10),name:'',status:'yes',plus:0,plusNames:[],answers:{},uid:null,created:Date.now()};st.editR=r;
+ modal(`<h3>${isNew?'Gast eintragen':'Anmeldung bearbeiten'}</h3><form id="gform" class="fgrid">
+ <label class="f span2">Name<input name="name" value="${E(r.name)}" maxlength="60"></label>
+ <label class="f">Status<select name="status">${['yes','maybe','no'].map(s=>`<option value="${s}" ${r.status===s?'selected':''}>${SL[s]}</option>`).join('')}</select></label>
+ <label class="f">Begleitpersonen<input name="plus" type="number" min="0" max="20" value="${E(r.plus||0)}"></label>
+ <label class="f span2">Namen der Begleitung<input name="plusNames" value="${E((r.plusNames||[]).join(', '))}" placeholder="durch Komma getrennt"></label>
+ ${st.ev.questions.map(q=>qField(q,r.answers[q.id])).join('')}</form>
+ <div class="row between mt">${isNew?'<span></span>':'<button class="btn danger sm" data-act="gdel">Löschen</button>'}<div class="row"><button class="btn ghost" data-act="mclose">Abbrechen</button><button class="btn gold" data-act="gsave">Speichern</button></div></div>`)}
+function csvText(){const qs=st.ev.questions.filter(q=>q.on),esc=v=>{const s=String(v??'');return/[";\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s};
+ const head=['Name','Status','Begleitpersonen','Namen Begleitung',...qs.map(q=>q.label),'Geändert'];
+ const rows=st.rsvps.map(r=>[r.name,SL[r.status],r.plus,r.plusNames.filter(Boolean).join(', '),...qs.map(q=>fmtA(q,r.answers[q.id])),new Date(r.updated||r.created).toLocaleString('de-DE')]);
+ return[head,...rows].map(r=>r.map(esc).join(';')).join('\n')}
+function questionsHTML(){return `<section class="card"><div class="row between"><div><h2>Fragen bei der Anmeldung</h2><p class="mu mt">Gäste sehen eine Frage pro Bildschirm, in dieser Reihenfolge. Ziehen oder Pfeile zum Sortieren.</p></div><button class="btn ghost" data-act="preview">Vorschau ansehen</button></div>
+ <div class="qlist" id="qlist">${qList()}</div><button class="btn gold mt" data-act="qadd">Frage hinzufügen</button></section>`}
+function qList(){const ev=st.ev,Q=ev.questions;const fixed=[['Name','Immer dabei'],['Zusage','Ja, vielleicht oder nein']],se=ev.settings,po=st.openQ==='__plus';
+ return fixed.map(([l,s])=>`<div class="qrow fixed"><span class="qh">·</span><div class="qm"><b>${l}</b><span class="mu small">${s} · fest</span></div></div>`).join('')+
+ `<div class="qrow${se.plusOnes?'':' off'}"><span class="qh">·</span><div class="qm"><b>${E(se.plusLabel||'Bringst du jemanden mit?')}</b><span class="mu small">Begleitung · max. ${E(se.maxPlus||3)}${se.plusNames===false?'':' · mit Namen'}${se.plusOnes?'':' · ausgeblendet'}</span></div><label class="tog"><input type="checkbox" data-ef="settings.plusOnes" ${se.plusOnes?'checked':''} aria-label="Begleitung abfragen"></label><button class="btn sm ghost" data-act="qedit-plus">${po?'Schließen':'Bearbeiten'}</button></div>`+
+ (po?`<div class="qedit fgrid"><label class="f span2">Frage<input id="qp-label" data-ef="settings.plusLabel" value="${E(se.plusLabel||'Bringst du jemanden mit?')}" maxlength="120"></label><label class="f">Max. Begleitpersonen pro Gast<input id="qp-max" type="number" min="1" max="10" inputmode="numeric" data-ef="settings.maxPlus" value="${E(se.maxPlus||3)}"></label><label class="tog"><input id="qp-names" type="checkbox" data-ef="settings.plusNames" ${se.plusNames===false?'':'checked'}> Namen der Begleitung abfragen</label></div>`:'')+
+ Q.map((q,i)=>`<div class="qrow${q.on?'':' off'}" draggable="true" data-qi="${i}" data-qid="${E(q.id)}"><div class="qmv"><button class="icon" data-act="qmove" data-i="${i}" data-d="-1" aria-label="Nach oben" ${i?'':'disabled'}>↑</button><button class="icon" data-act="qmove" data-i="${i}" data-d="1" aria-label="Nach unten" ${i<Q.length-1?'':'disabled'}>↓</button></div><div class="qm"><b class="ql">${E(q.label)}</b><span class="mu small">${QT[q.type]}${q.required?' · Pflicht':''}${q.on?'':' · ausgeblendet'}</span></div><label class="tog"><input type="checkbox" data-qf="on" data-i="${i}" ${q.on?'checked':''} aria-label="Frage aktiv"></label><button class="btn sm ghost" data-act="qedit" data-i="${i}">${st.openQ===q.id?'Schließen':'Bearbeiten'}</button></div>${st.openQ===q.id?qEditHTML(q,i):''}`).join('')}
+function qEditHTML(q,i){return `<div class="qedit fgrid"><label class="f span2">Frage<input id="qe-label" data-qf="label" data-i="${i}" value="${E(q.label)}" maxlength="120"></label>
+ <label class="f">Typ<select id="qe-type" data-qf="type" data-i="${i}">${Object.entries(QT).map(([k,l])=>`<option value="${k}" ${q.type===k?'selected':''}>${l}</option>`).join('')}</select></label>
+ <label class="tog"><input type="checkbox" data-qf="required" data-i="${i}" ${q.required?'checked':''}> Pflichtfrage</label>
+ ${['single','multi'].includes(q.type)?`<label class="f span2">Antwortmöglichkeiten, eine pro Zeile<textarea id="qe-opts" data-qf="options" data-i="${i}">${E((q.options||[]).join('\n'))}</textarea></label>`:''}
+ <div class="span2 row between"><span class="mu small">${q.builtin?'Standardfrage – ausblenden statt löschen.':''}</span>${q.builtin?'':`<button class="btn sm danger" data-act="qdel" data-i="${i}">Frage löschen</button>`}</div></div>`}
+function textsHTML(){const ev=st.ev,t=ev.texts;return `<section class="tx-grid"><div class="card"><h2>Eckdaten</h2><div class="fgrid mt">
+ <label class="f span2">Titel<input id="t-title" data-ef="title" value="${E(ev.title)}" maxlength="80"></label>
+ <label class="f">Gastgeber<input id="t-host" data-ef="hostName" value="${E(ev.hostName)}" maxlength="60"></label>
+ <label class="f">Anlass<select id="t-occ" data-ef="occ">${Object.entries(OCC).map(([k,o])=>`<option value="${k}" ${ev.occ===k?'selected':''}>${o.label}</option>`).join('')}</select></label>
+ <label class="f">Datum<input id="t-date" type="date" data-ef="date" value="${E(ev.date)}"></label>
+ <label class="f">Uhrzeit<input id="t-time" type="time" data-ef="time" value="${E(ev.time)}"></label>
+ <label class="f span2">Ort<input id="t-loc" data-ef="loc" value="${E(ev.loc)}" maxlength="120"></label></div>
+ <h2 class="mt2">Texte</h2><div class="fgrid">
+ <label class="f span2">Einladungstext<textarea id="t-inv" data-ef="texts.invite" maxlength="800">${E(t.invite)}</textarea></label>
+ <label class="f span2">Dresscode<input id="t-dress" data-ef="texts.dress" value="${E(t.dress)}" maxlength="80"></label>
+ <label class="f span2">Danke-Nachricht nach einer Zusage<textarea id="t-thx" data-ef="texts.thanks" maxlength="400">${E(t.thanks)}</textarea></label>
+ <label class="f span2">Nachricht nach einer Absage<textarea id="t-dec" data-ef="texts.decline" maxlength="400">${E(t.decline)}</textarea></label></div>
+ <h2 class="mt2">Design</h2><p class="mu small">Akzentfarbe</p><div class="sw">${ACC.map(([n,c])=>`<button class="swb" data-act="acc" data-c="${c}" aria-pressed="${ev.theme.acc===c}"><i style="background:${c}"></i>${n}</button>`).join('')}</div>
+ <div class="tg-list"><label class="tog"><input id="t-anim" type="checkbox" data-ef="theme.anim" ${ev.theme.anim?'checked':''}> Umschlag-Animation beim ersten Öffnen</label><label class="tog"><input id="t-cd" type="checkbox" data-ef="theme.countdown" ${ev.theme.countdown?'checked':''}> Countdown anzeigen</label></div></div>
+ <div class="tx-pv"><p class="mu small">Vorschau, so sehen es deine Gäste</p><div id="pv">${inviteCard('pv')}</div></div></section>`}
+function settingsHTML(){const s=st.ev.settings;return `<section class="grid2"><div class="card"><h2>Anmeldung</h2><div class="fgrid">
+ <label class="f">Anmeldeschluss<input id="s-dl" type="date" data-ef="settings.deadline" value="${E(s.deadline)}"></label>
+ <label class="f">Max. Personen (0 = unbegrenzt)<input id="s-max" type="number" min="0" data-ef="settings.maxGuests" value="${E(s.maxGuests)}"></label>
+ <p class="mu small span2">Die Frage nach Begleitpersonen schaltest und bearbeitest du unter <button class="linkbtn" data-act="atab" data-k="questions">Fragen</button>.</p></div></div>
+ <div class="card"><h2>Für Gäste sichtbar</h2><div class="tg-list"><label class="tog"><input id="s-gl" type="checkbox" data-ef="settings.showGuestList" ${s.showGuestList?'checked':''}> Gästeliste anzeigen</label><label class="tog"><input id="s-gi" type="checkbox" data-ef="settings.guestItems" ${s.guestItems?'checked':''}> Gäste dürfen eigene Einträge zur Mitbringliste hinzufügen</label></div></div>
+ <div class="card"><h2>Event-Code</h2><p><b class="code">${E(st.code)}</b></p><p class="mu small">Der Code steht im Link deiner Gäste. ${S.kind==='claude'?'Das Dashboard ist an dein Konto gebunden.':S.kind==='fb'?'Das Dashboard ist an diesen Browser gebunden.':'Im Demo-Modus ist das Dashboard an dieses Gerät gebunden.'}</p></div>
+ <div class="card danger-z"><h2>Event löschen</h2><p class="mu">Löscht Einladung, alle Anmeldungen und die Mitbringliste endgültig.</p><div><button class="btn danger" data-act="evdel">Event endgültig löschen</button></div></div></section>`}
+function catsHTML(){return `<section class="card cats"><h3>Kategorien</h3><div class="chips mt">${st.ev.cats.map((c,i)=>`<span class="chip static">${E(c)}<button class="x" data-act="catdel" data-i="${i}" aria-label="${E(c)} entfernen">✕</button></span>`).join('')}</div><form class="row mt" id="catf"><input id="catn" placeholder="Neue Kategorie" maxlength="30" style="flex:1 1 180px;width:auto"><button class="btn sm" type="submit">Hinzufügen</button></form></section>`}
+
+let svT=null,svQ=Promise.resolve(),pvT=null;
+function saveEv(){st.dirty=true;clearTimeout(svT);svT=setTimeout(()=>{svT=null;const code=st.code,data=clone(st.ev);
+ svQ=svQ.then(()=>S.set('events/'+code,data)).then(()=>{if(!svT)st.dirty=false;const s=$('#saved');if(s){s.textContent='Gespeichert';clearTimeout(s._t);s._t=setTimeout(()=>{s.textContent=''},1800)}}).catch(e=>{console.warn(e);toast('Speichern fehlgeschlagen')})},450)}
+function updPv(){const pv=$('#pv');if(!pv)return;clearTimeout(pvT);pvT=setTimeout(()=>{pv.innerHTML=inviteCard('pv');tick()},150)}
+function setEf(t){const p=t.dataset.ef,v=t.type==='checkbox'?t.checked:t.type==='number'?(t.value===''?0:Math.max(0,+t.value||0)):t.value;setPath(st.ev,p,p==='settings.maxPlus'?Math.min(10,Math.max(1,v||1)):v);saveEv();updPv();if(p==='title'){const b=$('.tb-t b');if(b)b.textContent=v}}
+
+/* ---------- routing & data ---------- */
+function parseLoc(){let code='',admin=false;try{const q=new URLSearchParams(location.search);code=(q.get('e')||'').toUpperCase();admin=q.has('admin')}catch{}
+ const h=decodeURIComponent(location.hash.slice(1));const m=h.match(/^([A-Za-z0-9]{4,12})(-admin)?$/);if(m){code=m[1].toUpperCase();admin=!!m[2]}else if(h==='')code=code||'';return{code,admin}}
+function unsubAll(){st.unsub.forEach(u=>{try{typeof u==='function'&&u()}catch{}});st.unsub=[];clearTimeout(st.loadT);clearTimeout(st.rT)}
+function subscribe(code){const base='events/'+code;
+ st.loadT=setTimeout(()=>{if(!st.ev){st.missing=true;render()}},10000);
+ st.rT=setTimeout(()=>{if(!st.rLoaded){st.rLoaded=true;if(st.view==='guest'&&!st.gstage)render()}},5000);
+ st.unsub.push(S.watchDoc(base,(d,meta)=>{if(code!==st.code)return;
+  if(d){clearTimeout(st.loadT);const first=!st.ev;if(!st.dirty||first)st.ev=normEv(d);st.missing=false;applyAcc();if(first)render();else refresh('ev')}
+  else if(!(meta&&meta.fromCache)){clearTimeout(st.loadT);st.ev=null;st.missing=true;render()}}));
+ st.unsub.push(S.watchCol(base+'/rsvps',L=>{if(code!==st.code)return;const old=st.rsvps,nl=L.map(normR);if(st.rLoaded)liveDiff('r',old,nl);st.rsvps=nl;const first=!st.rLoaded;st.rLoaded=true;if(first&&st.view==='guest'&&!st.gstage&&st.ev)render();else refresh('r')}));
+ st.unsub.push(S.watchCol(base+'/items',L=>{if(code!==st.code)return;const nl=L.map(normI);if(st.iLoaded)liveDiff('i',st.items,nl);st.iLoaded=true;st.items=nl;refresh('i')}));}
+function route(){const{code,admin}=parseLoc();
+ if(code!==st.code){unsubAll();Object.assign(st,{code,ev:null,rsvps:[],items:[],missing:false,rLoaded:false,iLoaded:false,indPrev:null,gstage:null,tab:'invite',atab:'over',openQ:null,dirty:false});if(code)subscribe(code)}
+ const v=!code?'create':admin?'admin':'guest';if(v!==st.view){st.view=v;st.pf={cat:'all',status:'all',mine:false,q:''}}
+ if(v==='guest'&&st.gstage==='env'&&st.view==='guest'){}
+ closeSheet();closeModal();render();scrollTo(0,0)}
+function render(){
+ if(st.view==='create'){app.innerHTML=createHTML();document.title='Neues Event';return}
+ if(!st.ev){app.innerHTML=st.missing?missingHTML():loaderHTML();return}
+ applyAcc();document.title=st.ev.title;
+ if(st.view==='guest'){if(!st.rLoaded&&!st.gstage){app.innerHTML=loaderHTML();return}app.innerHTML=guestHTML()}else app.innerHTML=adminHTML();
+ positionInd(st.tabAnim);if(st.tabAnim){const m=$('#gbody')||$('#abody');if(m&&!RM)m.classList.add('tin')}st.tabAnim=false;if(st.view==='admin'&&st.atab==='over')countUp();
+ tick()}
+function refresh(kind){if(!st.ev){render();return}
+ if(st.view==='guest'){if(!st.gstage){render();return}if(st.gstage!=='tabs')return;const gb=$('#gbody');if(!gb)return;
+  if(kind==='ev'){render();return}
+  if(st.tab==='plan')refreshPlan();else gb.innerHTML=guestBody()}
+ else if(st.view==='admin'){if(kind==='ev'&&st.dirty)return;
+  if(!$('#abody')||(kind==='ev'&&!['over','guests','plan'].includes(st.atab))){if(kind==='ev'&&!$('#abody'))render();return}
+  if(kind==='ev'&&!isHost()){render();return}
+  if(st.atab==='over')$('#abody').innerHTML=overHTML();
+  else if(st.atab==='guests'){$('#glist').innerHTML=gTable();$('#gana').innerHTML=analysis()}
+  else if(st.atab==='plan')refreshPlan()}
+ tick()}
+
+/* ---------- actions ---------- */
+async function saveR(r,msg){st.myWrite=Date.now();try{await S.set(`events/${st.code}/rsvps/${r.id}`,r);const k=st.rsvps.findIndex(x=>x.id===r.id);if(k>=0)st.rsvps[k]=normR(r);else st.rsvps.push(normR(r));refresh('r');if(msg)toast(msg)}catch(e){console.warn(e);toast('Speichern fehlgeschlagen')}}
+const A={
+ occ:t=>{const p=st.cw;st.cw={...newCW(t.dataset.k),host:p.host,loc:p.loc};$('#wiz').innerHTML=wizHTML();updEnvPv();buzz(10)},
+ 'cw-next':()=>{const c=st.cw;if(c.step===1){if(!c.title.trim())return toast('Bitte gib einen Titel ein.');if(!c.date)return toast('Bitte wähle ein Datum.')}c.step++;$('#wiz').innerHTML=wizHTML()},
+ 'cw-back':()=>{st.cw.step--;$('#wiz').innerHTML=wizHTML()},
+ 'cw-create':t=>createEvent(t),
+ 'cw-again':()=>{st.created=null;st.cw=null;render();scrollTo(0,0)},
+ copy:t=>copy(t.dataset.t,'Link kopiert'),
+ qr:t=>qrModal(t.dataset.t),
+ 'open-env':(t,e)=>{if(e&&e.detail===0)openEnv(t)},
+ nyclose:t=>t.remove(),
+ 'skip-invite':()=>{st.gstage='tabs';ls.set('evx:seen:'+st.code,1);render()},
+ rsvp:t=>{if(closed()&&!me())return toast('Die Anmeldung ist geschlossen.');st.preset=t.dataset.s||'';openSheet(false)},
+ tab:t=>{st.tabAnim=st.gstage==='tabs';st.gstage='tabs';st.tab=t.dataset.k;render()},
+ atab:t=>{st.tabAnim=true;st.atab=t.dataset.k;st.openQ=null;render()},
+ 'sh-close':closeSheet,'sh-next':next,
+ 'sh-back':()=>{st.step--;st.dir='l';renderSheet()},
+ 'sh-submit':t=>submit(t),
+ pick:t=>{if(t.disabled)return;const d=st.draft,yes=t.dataset.k==='status'&&t.dataset.v==='yes';if(t.dataset.k==='status')d.status=t.dataset.v;else{const q=st.ev.questions.find(x=>x.id===t.dataset.q);d.answers[q.id]=q.type==='yesno'?t.dataset.v==='true':q.options[+t.dataset.i]}buzz(yes?[15,30,25]:10);st.dir='';renderSheet(false);if(yes&&!RM){const sp=document.createElement('div');sp.className='stamp';sp.textContent='Zugesagt';const stp=$('.sheet .step');if(stp)stp.appendChild(sp)}clearTimeout(st.pickT);st.pickT=setTimeout(next,yes&&!RM?850:280)},
+ multi:t=>{const q=st.ev.questions.find(x=>x.id===t.dataset.q),o=q.options[+t.dataset.i],d=st.draft;let a=Array.isArray(d.answers[q.id])?d.answers[q.id].slice():[];a=a.includes(o)?a.filter(x=>x!==o):[...a,o];d.answers[q.id]=a;t.setAttribute('aria-pressed',a.includes(o));buzz(8)},
+ plus:t=>{const d=st.draft,mx=st.ev.settings.maxPlus||3,o=d.plus;d.plus=Math.max(0,Math.min(mx,d.plus+(+t.dataset.v)));st.plusPop=d.plus>o?d.plus:0;if(d.plus!==o)buzz(12);st.dir='';renderSheet(false);st.plusPop=0},
+ 'done-go':t=>{closeSheet();st.gstage='tabs';st.tab=t.dataset.k;render();scrollTo(0,0)},
+ qstatus:t=>{const m=me(),v=t.dataset.v;if(!m||m.status===v)return;if(v==='yes'&&isFull())return toast('Die Gästeliste ist leider voll.');saveR({...m,status:v,updated:Date.now()},v==='yes'?'Schön, dass du kommst!':v==='no'?'Schade – danke für die Rückmeldung.':'Gespeichert');if(v==='yes')FX.pop(t)},
+ pcat:t=>{st.pf.cat=t.dataset.k;refreshPlan();const s=$('#a-c');if(s&&t.dataset.k!=='all')s.value=t.dataset.k},
+ take:t=>{const w=myWho();if(!w)return toast('Melde dich zuerst an.');const id=t.dataset.id,i=st.items.find(x=>x.id===id);if(i&&i.need>0&&i.takers.length>=i.need)return toast('Das ist schon komplett.');const r=t.getBoundingClientRect();FX.pop(t);buzz(20);st.jt={id,rid:w.rid};updItem(id,addTaker(w));st.jt=null;fly(r,document.querySelector(`.item[data-iid="${CSS.escape(id)}"] .tk[data-rid="${CSS.escape(w.rid)}"]`),w.name);toast('Danke! Du bist eingetragen.')},
+ release:t=>{const w=myWho();if(w)updItem(t.dataset.id,dropTaker(w.rid))},
+ untake:t=>updItem(t.dataset.id,dropTaker(t.dataset.r)),
+ done:t=>{const w=myWho(),i=st.items.find(x=>x.id===t.dataset.id);if(!w||!i)return;const my=i.takers.find(x=>x.rid===w.rid);if(!my)return;const v=!my.done;if(v)FX.pop(t);updItem(i.id,x=>{const k=x.takers.find(y=>y.rid===w.rid);if(k){k.done=v;k.at=Date.now()}return x})},
+ idel:t=>{const i=st.items.find(x=>x.id===t.dataset.id);if(!i)return;ask('Eintrag löschen?',`„${i.title}“ wird von der Liste entfernt.`,'Löschen',async()=>{st.items=st.items.filter(x=>x.id!==i.id);refreshPlan();try{await S.del(`events/${st.code}/items/${i.id}`)}catch{toast('Löschen fehlgeschlagen')}})},
+ iedit:t=>{const i=st.items.find(x=>x.id===t.dataset.id);if(i)itemModal(i)},
+ isave:()=>{const fd=new FormData($('#iform')),title=String(fd.get('title')||'').trim();if(!title)return toast('Bitte einen Namen eingeben.');const ch={title,cat:String(fd.get('cat')),qty:Math.max(1,Math.min(99,+fd.get('qty')||1)),need:readNeed(!!fd.get('inf'),fd.get('need')),note:String(fd.get('note')||'').trim()};closeModal();updItem(st.editI,x=>({...x,...ch}));toast('Gespeichert')},
+ preview:()=>openSheet(true),
+ qadd:()=>{const q={id:'q'+gen(6).toLowerCase(),type:'text',label:'Neue Frage',options:[],required:false,on:true};st.ev.questions.push(q);st.openQ=q.id;saveEv();$('#qlist').innerHTML=qList();const f=$('#qe-label');if(f){f.focus();f.select()}},
+ 'qedit-plus':()=>{st.openQ=st.openQ==='__plus'?null:'__plus';$('#qlist').innerHTML=qList()},
+ qedit:t=>{const q=st.ev.questions[+t.dataset.i];st.openQ=st.openQ===q.id?null:q.id;$('#qlist').innerHTML=qList()},
+ qmove:t=>{const Q=st.ev.questions,i=+t.dataset.i,j=i+(+t.dataset.d);if(j<0||j>=Q.length)return;[Q[i],Q[j]]=[Q[j],Q[i]];saveEv();flip('.qrow[data-qid]','qid',()=>{$('#qlist').innerHTML=qList()})},
+ qdel:t=>{const i=+t.dataset.i,q=st.ev.questions[i];ask('Frage löschen?',`„${q.label}“ wird entfernt. Bereits gegebene Antworten bleiben gespeichert, werden aber nicht mehr angezeigt.`,'Löschen',()=>{st.ev.questions.splice(i,1);st.openQ=null;saveEv();const l=$('#qlist');if(l)l.innerHTML=qList()})},
+ acc:t=>{st.ev.theme.acc=t.dataset.c;applyAcc();saveEv();document.querySelectorAll('.swb').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===t.dataset.c));updPv()},
+ catdel:t=>{const i=+t.dataset.i,c=st.ev.cats[i];if(st.items.some(x=>x.cat===c))return toast(`„${c}“ wird noch verwendet.`);st.ev.cats.splice(i,1);if(st.pf.cat===c)st.pf.cat='all';saveEv();$('#abody').innerHTML=adminBody()},
+ gst:t=>{st.gf.status=t.dataset.k;document.querySelectorAll('[data-act=gst]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===t.dataset.k));$('#glist').innerHTML=gTable()},
+ gedit:t=>{const r=st.rsvps.find(x=>x.id===t.dataset.id);if(r)guestModal(clone(r))},
+ gadd:()=>guestModal(null),
+ gsave:()=>{const f=$('#gform'),fd=new FormData(f),r=st.editR,name=String(fd.get('name')||'').trim();if(!name)return toast('Bitte einen Namen eingeben.');
+  const ans={};for(const q of st.ev.questions){const k='q_'+q.id;if(q.type==='multi')ans[q.id]=fd.getAll(k).map(String);else{const v=fd.get(k);if(v==null||v==='')continue;ans[q.id]=q.type==='yesno'?v==='true':q.type==='number'?+v:String(v)}}
+  const plus=Math.max(0,Math.min(20,+fd.get('plus')||0));
+  const n={...r,name,status:String(fd.get('status')),plus,plusNames:String(fd.get('plusNames')||'').split(',').map(s=>s.trim()).filter(Boolean),answers:{...r.answers,...ans},updated:Date.now()};
+  closeModal();saveR(n,'Gespeichert')},
+ gdel:()=>{const r=st.editR;ask('Anmeldung löschen?',`Die Anmeldung von ${r.name} wird entfernt. Übernommene Punkte auf der Mitbringliste werden wieder frei.`,'Löschen',async()=>{try{await S.del(`events/${st.code}/rsvps/${r.id}`);for(const i of st.items.filter(x=>hasT(x,r.id)))await updItem(i.id,dropTaker(r.id));st.rsvps=st.rsvps.filter(x=>x.id!==r.id);refresh('r');toast('Gelöscht')}catch{toast('Löschen fehlgeschlagen')}})},
+ csv:()=>{if(!st.rsvps.length)return toast('Noch keine Anmeldungen.');copy(csvText(),'CSV kopiert – in Excel oder Sheets einfügen')},
+ evdel:()=>ask('Event endgültig löschen?','Einladung, alle Anmeldungen und die Mitbringliste werden gelöscht. Das lässt sich nicht rückgängig machen.','Endgültig löschen',async()=>{const code=st.code;try{for(const r of st.rsvps)await S.del(`events/${code}/rsvps/${r.id}`);for(const i of st.items)await S.del(`events/${code}/items/${i.id}`);await S.del('events/'+code);ls.set('evx:mine',(ls.get('evx:mine')||[]).filter(m=>m.code!==code));toast('Event gelöscht');location.hash=''}catch(e){console.warn(e);toast('Löschen fehlgeschlagen')}}),
+ mclose:closeModal,
+ mok:()=>{const f=st.mok;closeModal();if(f)f()}
+};
+document.addEventListener('click',e=>{const t=e.target.closest('[data-act]');if(!t)return;const a=t.dataset.act;
+ if(a==='ov'){if(e.target===t)closeModal();return}
+ const f=A[a];if(f){e.preventDefault();f(t,e)}});
+document.addEventListener('input',e=>{const t=e.target,ds=t.dataset;
+ if(ds.c!==undefined&&st.cw){st.cw[ds.c]=t.type==='checkbox'?t.checked:t.value;if(ds.c==='title'||ds.c==='date')updEnvPv();return}
+ if(ds.d==='name'){st.draft.name=t.value;return}
+ if(ds.pn!==undefined){st.draft.plusNames[+ds.pn]=t.value;return}
+ if(ds.q!==undefined&&t.closest('#sheet')){const q=st.ev.questions.find(x=>x.id===ds.q);if(q)st.draft.answers[q.id]=q.type==='number'?(t.value===''?'':+t.value):t.value;return}
+ if(ds.ef&&t.type!=='checkbox'&&t.tagName!=='SELECT'){setEf(t);return}
+ if(ds.qf==='label'||ds.qf==='options'){const q=st.ev.questions[+ds.i];if(!q)return;if(ds.qf==='label'){q.label=t.value;const b=t.closest('.qedit')?.previousElementSibling?.querySelector('.ql');if(b)b.textContent=t.value}else q.options=t.value.split('\n').map(s=>s.trim()).filter(Boolean);saveEv();return}
+ if(t.id==='pq'){st.pf.q=t.value;refreshPlan();return}
+ if(t.id==='gq'){st.gf.q=t.value;$('#glist').innerHTML=gTable();return}
+ if(t.id==='a-t')dupCheck(t.value)});
+document.addEventListener('change',e=>{const t=e.target,ds=t.dataset;
+ if(ds.ef&&(t.type==='checkbox'||t.tagName==='SELECT')){setEf(t);if(/^settings\.plus(Ones|Names)$/.test(ds.ef)&&$('#qlist'))$('#qlist').innerHTML=qList();return}
+ if(ds.qf==='type'||ds.qf==='required'||ds.qf==='on'){const q=st.ev.questions[+ds.i];if(!q)return;if(ds.qf==='type'){q.type=t.value;if(['single','multi'].includes(q.type)&&!(q.options||[]).length)q.options=['Option 1','Option 2']}else q[ds.qf]=t.checked;saveEv();$('#qlist').innerHTML=qList();return}
+ if(t.id==='pst'){st.pf.status=t.value;refreshPlan();return}
+ if(t.id==='pmine'){st.pf.mine=t.checked;refreshPlan();return}
+ if(ds.assign){const p=people().find(x=>x.rid===t.value);if(p)updItem(ds.assign,addTaker(p));return}
+ if(t.id==='a-inf'||t.id==='i-inf'){const n=$('#'+t.id[0]+'-need');if(n)n.disabled=t.checked}});
+document.addEventListener('submit',e=>{e.preventDefault();if(e.target.id==='addf')addItem();
+ if(e.target.id==='catf'){const v=$('#catn').value.trim();if(!v)return;if(st.ev.cats.includes(v))return toast('Diese Kategorie gibt es schon.');st.ev.cats.push(v);saveEv();$('#abody').innerHTML=adminBody()}});
+document.addEventListener('keydown',e=>{const t=e.target;
+ if(e.key==='Enter'&&t.tagName==='INPUT'&&t.closest('#sheet')){e.preventDefault();next();return}
+ if(e.key==='Enter'&&t.matches&&t.matches('tr.click')){A.gedit(t);return}
+ if(e.key==='Escape'){if($('#modal').innerHTML)closeModal();else if(sheet.innerHTML)closeSheet()}});
+/* drag to reorder questions (desktop) */
+let dragQ=null;
+document.addEventListener('dragstart',e=>{const r=e.target.closest&&e.target.closest('.qrow[data-qid]');if(!r)return;dragQ=r.dataset.qid;r.classList.add('drag');try{e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain',dragQ)}catch{}});
+document.addEventListener('dragover',e=>{if(dragQ==null)return;const r=e.target.closest&&e.target.closest('.qrow[data-qid]');if(!r)return;e.preventDefault();const src=document.querySelector(`.qrow[data-qid="${CSS.escape(dragQ)}"]`);if(!src||r===src)return;
+ const rows=[...document.querySelectorAll('.qrow[data-qid]')],down=rows.indexOf(r)>rows.indexOf(src),ed=src.nextElementSibling&&src.nextElementSibling.classList.contains('qedit')?src.nextElementSibling:null;
+ flip('.qrow[data-qid]','qid',()=>{let ref=down?(r.nextElementSibling&&r.nextElementSibling.classList.contains('qedit')?r.nextElementSibling.nextElementSibling:r.nextElementSibling):r;r.parentNode.insertBefore(src,ref);if(ed)src.after(ed)})});
+document.addEventListener('drop',e=>{if(dragQ!=null)e.preventDefault()});
+document.addEventListener('dragend',()=>{if(dragQ==null)return;dragQ=null;const order=[...document.querySelectorAll('.qrow[data-qid]')].map(x=>x.dataset.qid),Q=st.ev.questions;Q.sort((a,b)=>order.indexOf(a.id)-order.indexOf(b.id));saveEv();$('#qlist').innerHTML=qList()});
+
+/* ---------- seal long-press & card tilt ---------- */
+const chg={v:0,raf:0,down:false,last:0};
+document.addEventListener('pointerdown',e=>{const sl=e.target.closest&&e.target.closest('.seal[data-act]');if(!sl)return;const env=$('#env');if(env&&env.classList.contains('open'))return;e.preventDefault();if(RM){openEnv(sl);return}try{sl.setPointerCapture(e.pointerId)}catch{}chg.down=true;chg.last=performance.now();let bz=0;
+ const step=t=>{const dt=t-chg.last;chg.last=t;chg.v=Math.max(0,Math.min(1,chg.v+(chg.down?dt/950:-dt/350)));sl.style.setProperty('--ch',chg.v.toFixed(3));if(chg.down&&t-bz>110){bz=t;buzz(Math.round(6+chg.v*30))}
+  if(chg.v>=1){chg.down=false;chg.v=0;sl.style.setProperty('--ch',1);openEnv(sl);return}if(chg.v>0||chg.down)chg.raf=requestAnimationFrame(step)};cancelAnimationFrame(chg.raf);chg.raf=requestAnimationFrame(step)});
+const sealUp=()=>{if(!chg.down)return;chg.down=false;if(chg.v<.98){const h=$('.st-hint');if(h)h.textContent='Gedrückt halten, bis das Siegel bricht'}};
+document.addEventListener('pointerup',sealUp);document.addEventListener('pointercancel',sealUp);
+document.addEventListener('contextmenu',e=>{if(e.target.closest&&e.target.closest('.seal'))e.preventDefault()});
+const tilt=(c,rx,ry,sx,so)=>{c.style.setProperty('--rx',rx.toFixed(2)+'deg');c.style.setProperty('--ry',ry.toFixed(2)+'deg');c.style.setProperty('--sx',sx.toFixed(1)+'%');c.style.setProperty('--so',so)};
+document.addEventListener('pointermove',e=>{if(RM||e.pointerType==='touch')return;const c=e.target.closest&&e.target.closest('.inv-card:not(.pv)');if(!c){document.querySelectorAll('.inv-card[style*="--so: 1"]').forEach(x=>tilt(x,0,0,120,0));return}const r=c.getBoundingClientRect(),px=(e.clientX-r.left)/r.width-.5,py=(e.clientY-r.top)/r.height-.5;tilt(c,-py*9,px*11,50-px*130,1)},{passive:true});
+let oriT=0;addEventListener('deviceorientation',e=>{if(RM||e.beta==null)return;const n=performance.now();if(n-oriT<40)return;oriT=n;const b=Math.max(-25,Math.min(25,e.beta-40)),g=Math.max(-25,Math.min(25,e.gamma||0));document.querySelectorAll('.inv-card:not(.pv)').forEach(c=>tilt(c,-b*.3,g*.4,50-g*4,.85))});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>positionInd(false));
+addEventListener('resize',()=>positionInd(false));
+
+/* ---------- start ---------- */
+/* ---------- textures: drawn once on canvases, used by CSS ---------- */
+const TEX={
+ cv(w,h){const c=document.createElement('canvas');c.width=w;c.height=h||w;return c},
+ noise(x,w,h,a,tint){const d=x.getImageData(0,0,w,h),p=d.data;for(let i=0;i<p.length;i+=4){const v=Math.random()*255|0;p[i]=tint?tint[0]:v;p[i+1]=tint?tint[1]:v;p[i+2]=tint?tint[2]:v;p[i+3]=Math.max(p[i+3],Math.random()*a|0)}x.putImageData(d,0,0)},
+ grain(){const c=this.cv(180),x=c.getContext('2d');this.noise(x,180,180,255);return c},
+ paper(){const c=this.cv(320),x=c.getContext('2d');this.noise(x,320,320,22,[120,95,60]);x.lineCap='round';for(let i=0;i<260;i++){const px=Math.random()*320,py=Math.random()*320,a=Math.random()*6.28,l=4+Math.random()*16;x.strokeStyle=`rgba(${Math.random()<.5?'140,110,70':'255,255,255'},${.05+Math.random()*.08})`;x.lineWidth=.4+Math.random()*.7;x.beginPath();x.moveTo(px,py);x.quadraticCurveTo(px+Math.cos(a+.6)*l*.5,py+Math.sin(a+.6)*l*.5,px+Math.cos(a)*l,py+Math.sin(a)*l);x.stroke()}return c},
+ linen(){const c=this.cv(160),x=c.getContext('2d');for(let i=0;i<160;i+=2){x.fillStyle=`rgba(255,255,255,${Math.random()*.035})`;x.fillRect(0,i,160,1);x.fillStyle=`rgba(0,0,0,${Math.random()*.06})`;x.fillRect(i,0,1,160)}this.noise(x,160,160,16);return c},
+ velvet(){const c=this.cv(240),x=c.getContext('2d');for(let i=0;i<40;i++){const g=x.createRadialGradient(Math.random()*240,Math.random()*240,0,0,0,0);const px=Math.random()*240,py=Math.random()*240,r=20+Math.random()*60,gr=x.createRadialGradient(px,py,0,px,py,r);gr.addColorStop(0,`rgba(255,240,215,${Math.random()*.018})`);gr.addColorStop(1,'rgba(255,240,215,0)');x.fillStyle=gr;x.fillRect(0,0,240,240)}this.noise(x,240,240,9);return c},
+ foil(dark){const W=400,H=200,c=this.cv(W,H),x=c.getContext('2d');
+  const g=x.createLinearGradient(0,0,W,H);const st=dark?['#6f5426','#c8a65e','#8a6a33','#e3c886','#7a5c2b','#b8964f']:['#5a5a5a','#d8d8d8','#7a7a7a','#ffffff','#6a6a6a','#bdbdbd'];st.forEach((s,i)=>g.addColorStop(i/(st.length-1),s));x.fillStyle=g;x.fillRect(0,0,W,H);
+  for(let i=0;i<70;i++){const px=Math.random()*W,w=4+Math.random()*30,lg=x.createLinearGradient(px,0,px+w,0),lt=Math.random()<.5;lg.addColorStop(0,'rgba(255,255,255,0)');lg.addColorStop(.5,lt?`rgba(255,250,235,${.1+Math.random()*.25})`:`rgba(0,0,0,${.05+Math.random()*.15})`);lg.addColorStop(1,'rgba(255,255,255,0)');x.save();x.translate(px,H/2);x.rotate(-.5);x.translate(-px,-H/2);x.fillStyle=lg;x.fillRect(px,-H,w,H*3);x.restore()}
+  this.noise(x,W,H,40);return c},
+ wax(){const c=this.cv(140),x=c.getContext('2d');for(let i=0;i<30;i++){const px=Math.random()*140,py=Math.random()*140,r=6+Math.random()*26,g=x.createRadialGradient(px,py,0,px,py,r),l=Math.random()<.4;g.addColorStop(0,l?'rgba(255,200,190,.14)':'rgba(40,0,5,.22)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,140,140)}const g2=x.createRadialGradient(46,40,4,70,70,70);g2.addColorStop(0,'rgba(255,230,220,.35)');g2.addColorStop(.35,'rgba(255,230,220,0)');g2.addColorStop(.85,'rgba(0,0,0,0)');g2.addColorStop(1,'rgba(0,0,0,.35)');x.fillStyle=g2;x.fillRect(0,0,140,140);this.noise(x,140,140,30,[60,10,15]);return c},
+ init(){try{const r=document.documentElement.style,u=(k,c,t)=>r.setProperty('--tex-'+k,`url(${c.toDataURL(t||'image/png')})`);
+  u('grain',this.grain());u('paper',this.paper());u('linen',this.linen());u('velvet',this.velvet());u('foil',this.foil(false),'image/jpeg');u('foil-dk',this.foil(true),'image/jpeg');u('wax',this.wax())}catch(e){console.warn(e)}}
+};
+TEX.init();
+
+/* ---------- WebGL backdrop: drifting gold dust and bokeh (three.js) ---------- */
+const BG={init(){const T=window.THREE,cv=$('#bg');if(!T||!cv)return;let R;try{R=new T.WebGLRenderer({canvas:cv,alpha:true,antialias:false,powerPreference:'low-power'})}catch{return}
+ R.setPixelRatio(Math.min(1.5,devicePixelRatio||1));const sc=new T.Scene(),cam=new T.PerspectiveCamera(60,1,1,1200);cam.position.z=260;
+ const spr=(sz,ring)=>{const c=TEX.cv(sz),x=c.getContext('2d'),h=sz/2,g=x.createRadialGradient(h,h,0,h,h,h);if(ring){g.addColorStop(0,'rgba(255,255,255,.35)');g.addColorStop(.72,'rgba(255,255,255,.5)');g.addColorStop(.86,'rgba(255,255,255,.9)');g.addColorStop(1,'rgba(255,255,255,0)')}else{g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.25,'rgba(255,255,255,.6)');g.addColorStop(1,'rgba(255,255,255,0)')}x.fillStyle=g;x.fillRect(0,0,sz,sz);return new T.CanvasTexture(c)};
+ const mk=(n,size,op,tex,spread)=>{const pos=new Float32Array(n*3),col=new Float32Array(n*3),sp=new Float32Array(n);for(let i=0;i<n;i++){pos[i*3]=(Math.random()-.5)*spread;pos[i*3+1]=(Math.random()-.5)*spread*.7;pos[i*3+2]=(Math.random()-.5)*400;sp[i]=.05+Math.random()*.25}
+  const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(pos,3));g.setAttribute('color',new T.BufferAttribute(col,3));
+  const m=new T.PointsMaterial({size,map:tex,vertexColors:true,transparent:true,opacity:op,depthWrite:false,blending:T.AdditiveBlending,sizeAttenuation:true});const p=new T.Points(g,m);p.userData={sp,spread};sc.add(p);return p};
+ const small=innerWidth<600;this.dust=mk(small?160:300,5,.9,spr(64),900);this.bokeh=mk(small?14:26,90,.16,spr(128,true),1000);
+ this.recolor=()=>{const a=new T.Color(getComputedStyle(document.documentElement).getPropertyValue('--acc').trim()||'#dcc28e'),P=[a,new T.Color('#fff1d0'),new T.Color('#ffffff'),new T.Color('#e8b4ae'),a];for(const o of[this.dust,this.bokeh]){const c=o.geometry.attributes.color;for(let i=0;i<c.count;i++){const k=P[Math.random()*P.length|0].clone().multiplyScalar(.35+Math.random()*.65);c.setXYZ(i,k.r,k.g,k.b)}c.needsUpdate=true}};
+ this.recolor();
+ const size=()=>{R.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()};size();addEventListener('resize',size);
+ let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5},{passive:true});
+ const step=(t)=>{for(const o of[this.dust,this.bokeh]){const p=o.geometry.attributes.position,{sp,spread}=o.userData;for(let i=0;i<p.count;i++){let y=p.getY(i)+sp[i];if(y>spread*.36)y=-spread*.36;p.setY(i,y);p.setX(i,p.getX(i)+Math.sin(t*.0003+i)*.05)}p.needsUpdate=true}
+  this.bokeh.material.opacity=.13+Math.sin(t*.0006)*.04;cam.position.x+=(mx*40-cam.position.x)*.03;cam.position.y+=(-my*30-cam.position.y)*.03;cam.lookAt(0,0,0);sc.rotation.z=Math.sin(t*.00005)*.05;R.render(sc,cam)};
+ if(RM){step(0);return}
+ const loop=t=>{if(!document.hidden)step(t);requestAnimationFrame(loop)};requestAnimationFrame(loop)}};
+
+(async()=>{FX.init();try{BG.init()}catch(e){console.warn(e)}await S.init();addEventListener('hashchange',route);route()})();
+}
+</script>
+</body>
+</html>

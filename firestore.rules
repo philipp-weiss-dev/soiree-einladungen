@@ -1,0 +1,29 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function ev(code) { return get(/databases/$(database)/documents/events/$(code)).data; }
+    function isHost(code) { return signedIn() && ev(code).host == request.auth.uid; }
+    function eventExists(code) { return exists(/databases/$(database)/documents/events/$(code)); }
+
+    match /events/{code} {
+      allow read: if true;
+      allow create: if signedIn() && request.resource.data.host == request.auth.uid;
+      allow update: if signedIn() && resource.data.host == request.auth.uid
+                    && request.resource.data.host == resource.data.host;
+      allow delete: if signedIn() && resource.data.host == request.auth.uid;
+
+      match /rsvps/{id} {
+        allow read: if true;
+        allow create: if signedIn() && eventExists(code);
+        allow update, delete: if signedIn() && (resource.data.uid == request.auth.uid || isHost(code));
+      }
+
+      match /items/{id} {
+        allow read: if true;
+        allow create, update: if signedIn() && eventExists(code);
+        allow delete: if signedIn() && (resource.data.by == request.auth.uid || isHost(code));
+      }
+    }
+  }
+}

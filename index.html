@@ -135,6 +135,7 @@ tr.click{cursor:pointer}tr.click:hover td{background:var(--sf2)}
 .env.pv .seal{cursor:default}
 .stage{min-height:100vh;display:grid;place-content:center;justify-items:center;gap:30px;padding:24px 16px;text-align:center}
 .st-from{font:italic 500 26px 'Cormorant Garamond',Georgia,serif;color:var(--acc)}
+.stage{gap:34px}.stage .env{margin-top:clamp(70px,22vw,140px)}
 .st-hint{color:var(--mu);font-size:14px;animation:pulse 2s infinite;transition:opacity .3s}
 /* Invitation card */
 .stage-wrap{min-height:100vh;display:grid;place-items:center;padding:28px 16px}
@@ -604,7 +605,7 @@ async function createEvent(btn){const c=st.cw;btn.disabled=true;btn.textContent=
 /* ---------- guest view ---------- */
 function guestHTML(){const ev=st.ev,m=me();
  if(!st.gstage)st.gstage=(m||ls.get('evx:seen:'+st.code))?'tabs':(ev.theme.anim&&!RM?'env':'invite');
- if(st.gstage==='env')return `<main class="stage"><p class="st-from">${ev.hostName?'Post von '+E(ev.hostName):'Du hast Post'}</p>${envHTML(ev,false)}<p class="st-hint">Halte das Siegel gedrückt</p></main>`;
+ if(st.gstage==='env')return `<main class="stage">${envHTML(ev,false)}<p class="st-hint">Halte das Siegel gedrückt</p></main>`;
  if(st.gstage==='invite')return `<main class="stage-wrap">${inviteCard('stage')}</main>`;
  const T=[['invite','Einladung'],['me','Anmeldung'],['plan','Mitbringliste']];if(ev.settings.showGuestList)T.push(['guests','Gäste']);
  if(!T.some(t=>t[0]===st.tab))st.tab='invite';

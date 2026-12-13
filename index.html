@@ -409,13 +409,15 @@ const S={mode:'local',kind:'local',db:null,uid:null,subs:new Set(),
     const fb=window.firebase;if(!fb.apps.length)fb.initializeApp(FB_CONFIG);const auth=fb.auth();
     await auth.setPersistence(fb.auth.Auth.Persistence.LOCAL).catch(()=>{});
     if(!auth.currentUser){const u=await new Promise(r=>{const un=auth.onAuthStateChanged(x=>{un();r(x)})});if(!u)await auth.signInAnonymously()}
-    this.uid=auth.currentUser.uid;this.db=fb.firestore();this.mode='db';this.kind='fb'}
+    this.uid=auth.currentUser.uid;this.auth=auth;this.db=fb.firestore();try{this.db.settings({experimentalForceLongPolling:true,merge:true})}catch(e){console.warn(e)}this.mode='db';this.kind='fb'}
    catch(e){console.warn('Firebase nicht erreichbar',e);this.db=null;this.mode='local';this.kind='local';this.uid=null}
   }
   if(!this.uid){this.uid=ls.get('evx:uid');if(!this.uid){this.uid=gen(14);ls.set('evx:uid',this.uid)}}
  },
  async get(p){if(this.mode==='db'){const s=await this.db.doc(p).get();return s.exists?clone(s.data()):null}return ls.get('evx:'+p)},
- async set(p,v){if(this.mode==='db')return this.db.doc(p).set(clone(v));ls.set('evx:'+p,v);this.emit()},
+ async set(p,v){if(this.mode==='db'){if(this.kind==='fb'&&this.auth&&!this.auth.currentUser){await this.auth.signInAnonymously();this.uid=this.auth.currentUser.uid}
+  let t;const w=this.db.doc(p).set(clone(v));const lim=new Promise((_,rej)=>{t=setTimeout(()=>rej(Object.assign(new Error('Zeitüberschreitung'),{code:'timeout'})),15000)});
+  try{return await Promise.race([w,lim])}catch(e){console.error('Speichern fehlgeschlagen',p,e);throw e}finally{clearTimeout(t)}}ls.set('evx:'+p,v);this.emit()},
  async del(p){if(this.mode==='db')return this.db.doc(p).delete();ls.del('evx:'+p);this.emit()},
  watchCol(p,cb){
   if(this.mode==='db')return this.db.collection(p).onSnapshot(q=>cb(q.docs.map(d=>({...clone(d.data()),id:d.id}))),e=>console.warn(e));
@@ -496,7 +498,7 @@ const normR=r=>({...r,name:String(r.name||'Gast'),status:['yes','maybe','no'].in
 const normI=i=>{const tk=Array.isArray(i.takers)?i.takers.filter(t=>t&&t.rid).map(t=>({rid:String(t.rid),name:String(t.name||'Gast'),at:+t.at||0,done:!!t.done})):(i.who&&i.who.rid?[{rid:String(i.who.rid),name:String(i.who.name||'Gast'),at:+i.takenAt||0,done:i.status==='done'}]:[]);return{id:i.id,title:String(i.title||''),cat:String(i.cat||'Sonstiges'),qty:+i.qty||1,note:String(i.note||''),need:i.need===0?0:Math.max(1,+i.need||1),takers:tk,by:i.by,created:i.created}};
 
 /* ---------- toast, modal, copy ---------- */
-let tT;function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(tT);tT=setTimeout(()=>el.classList.remove('on'),2600)}
+let tT;function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(tT);tT=setTimeout(()=>el.classList.remove('on'),Math.max(2600,t.length*70))}
 function modal(html){$('#modal').innerHTML=`<div class="ov" data-act="ov"><div class="md card" role="dialog" aria-modal="true">${html}</div></div>`}
 function closeModal(){$('#modal').innerHTML='';st.mok=null}
 function ask(title,text,ok,fn){modal(`<h3>${E(title)}</h3><p class="mu">${E(text)}</p><div class="row end mt"><button class="btn ghost" data-act="mclose">Abbrechen</button><button class="btn danger" data-act="mok">${E(ok)}</button></div>`);st.mok=fn}
@@ -663,7 +665,7 @@ async function submit(btn){if(st.preview){closeSheet();toast('Vorschau – es wu
  btn.disabled=true;btn.textContent='Wird gesendet …';st.myWrite=Date.now();
  try{await S.set(`events/${st.code}/rsvps/${id}`,r);ls.set('evx:me:'+st.code,id);ls.set('evx:seen:'+st.code,1);
   const i=st.rsvps.findIndex(x=>x.id===id);if(i>=0)st.rsvps[i]=normR(r);else st.rsvps.push(normR(r));doneSheet(r)}
- catch(e){console.warn(e);btn.disabled=false;btn.textContent='Erneut versuchen';toast('Speichern hat nicht geklappt.'+(S.kind==='claude'?' Bitte den Gastgeber, dich zum Mitwirken einzuladen.':S.kind==='fb'?' Bitte prüfe deine Internetverbindung.':''))}}
+ catch(e){console.warn(e);btn.disabled=false;btn.textContent='Erneut versuchen';toast('Speichern hat nicht geklappt'+(S.kind==='claude'?'. Bitte den Gastgeber, dich zum Mitwirken einzuladen.':S.kind==='fb'?` (${e&&(e.code||e.message)||'unbekannt'}). Bitte erneut versuchen.`:'.'))}}
 function doneSheet(r){const t=st.ev.texts,yes=r.status!=='no';
  sheet.innerHTML=`<div class="sheet done"><div class="sh-body"><div class="step in-r">${r.status==='yes'?'<div class="stamp">Zugesagt</div>':'<div class="orn">✦</div>'}<h2>${yes?'Danke, '+E(r.name.split(' ')[0])+'!':'Danke für deine Antwort'}</h2><p class="lead">${E(yes?t.thanks:t.decline)}</p><div class="row center">${yes?'<button class="btn gold" data-act="done-go" data-k="plan">Zur Mitbringliste</button>':''}<button class="btn ghost" data-act="done-go" data-k="me">Meine Anmeldung</button></div></div></div></div>`;
  if(r.status==='yes'){FX.show(4000);buzz([20,40,20])}}
